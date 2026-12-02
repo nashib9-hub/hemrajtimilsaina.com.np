@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hemraj Timalsaina</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="reading-progress" id="readingProgress"></div>
+
+    <!-- Top Contact & Address Ribbon -->
+    <div class="top-ribbon">
+        <div class="container ribbon-flex">
+            <div class="ribbon-group">
+                <a href="mailto:hemrajtimilsaina85@gmail.com">
+                    <i class="far fa-envelope"></i>
+                    <span>hemrajtimilsaina85@gmail.com</span>
+                </a>
+                <span class="sep">|</span>
+                <a href="tel:+9779745602895">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>+977 9745602895</span>
+                </a>
+                <span class="sep">|</span>
+                <span class="ribbon-place">
+                    <i class="fas fa-location-dot"></i>
+                    <span data-i18n="ribbon_temp">Pokhara, Kaski, Gandaki</span>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-flex">
+            <a href="#home" class="brand">
+                <span class="brand-monogram">HT</span>
+                <span class="brand-text">
+                    <strong data-i18n="brand_name">Hemraj Timalsaina</strong>
+                    <small data-i18n="brand_sub">Ab Initio Institute of Law • BA.LL.B.</small>
+                </span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active" data-i18n="nav_home">Home</a>
+                <a href="#about" class="nav-link" data-i18n="nav_about">About</a>
+                <a href="#activity" class="nav-link" data-i18n="nav_activity">Activity</a>
+                <a href="#gallery" class="nav-link" data-i18n="nav_gallery">Gallery</a>
+                <a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="lang-switch" role="group" aria-label="Language toggle">
+                    <button type="button" class="lang-btn active" id="btnEn" onclick="setLanguage('en')">EN</button>
+                    <button type="button" class="lang-btn" id="btnNe" onclick="setLanguage('ne')">नेपाली</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section id="home" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <p class="hero-kicker" data-i18n="hero_kicker">Founder, Ab Initio Institute of Law • BA.LL.B.</p>
+                    <h1 class="hero-heading" data-i18n="hero_title">
+                        Legal Clarity & Mentorship,<br><span>Hemraj Timalsaina</span>
+                    </h1>
+                    <p class="hero-summary" data-i18n="hero_desc">
+                        Founder of <a href="https://www.facebook.com/people/Ab-Initio-Institute-of-Law/61575636467426/" target="_blank" rel="noopener noreferrer" class="inline-link"><strong>Ab Initio Institute of Law</strong></a> and <strong>BA.LL.B.</strong> scholar at <strong>Gandaki University</strong>. Temp: <strong>Pokhara, Kaski, Gandaki Province</strong>; Permanent: <strong>Panchadewal Binayak - 1, Achham, Sudurpashchim Province</strong>.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#about" class="btn btn-crimson">
+                            <span data-i18n="hero_btn_about">About & Education</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="https://www.facebook.com/people/Ab-Initio-Institute-of-Law/61575636467426/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                            <i class="fab fa-facebook-f"></i>
+                            <span data-i18n="hero_btn_fb">Ab Initio Institute of Law</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-highlights">
+                        <div class="highlight-item">
+                            <span class="hl-label" data-i18n="hl_temp_lbl">Temporary</span>
+                            <strong data-i18n="hl_temp_val">Pokhara, Kaski, Gandaki</strong>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="hl-label" data-i18n="hl_plus2_lbl">+2 College</span>
+                            <strong data-i18n="hl_plus2_val">Dillibazar, Kathmandu</strong>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="hl-label" data-i18n="hl_home_lbl">Permanent</span>
+                            <strong data-i18n="hl_home_val">Panchadewal Binayak-1, Achham</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-frame">
+                        <img src="dp.jpeg" alt="Hemraj Timalsaina" onerror="this.src='https://ui-avatars.com/api/?name=Hemraj+Timalsaina&background=6E1E26&color=FAF7F2&size=500'">
+            
+                        <i class="fas fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-num" data-i18n="about_num">01 / Profile & Education</span>
+                    <h2 class="section-title" data-i18n="about_title">Academic Path & Addresses</h2>
+                </div>
+
+                <div class="dossier-grid">
+                    <div class="dossier-main">
+                        <h3 data-i18n="about_lead_title">Legal Foundation & Roots</h3>
+                        <p data-i18n="about_p1">
+                            <strong>Hemraj Timalsaina</strong> — Founder of <a href="https://www.facebook.com/people/Ab-Initio-Institute-of-Law/61575636467426/" target="_blank" rel="noopener noreferrer" class="inline-link"><strong>Ab Initio Institute of Law</strong></a> and <strong>BA.LL.B.</strong> student at <strong>Gandaki University</strong>. +2 in Law at <strong>The Times International College, Dillibazar, Kathmandu</strong>; SEE at <strong>Shree Jalpeshwory Secondary School, Binayak, Achham</strong>.
+                        </p>
+                        <p data-i18n="about_p2">
+                            <strong>Temporary Address:</strong> Pokhara, Kaski, Gandaki Province. <strong>Permanent Address:</strong> Panchadewal Binayak Municipality - 1, Achham, Sudurpashchim Province.
+                        </p>
+
+                        <div class="facts-table">
+                            <div class="fact-row">
+                                <span data-i18n="fact_name_k">Name</span>
+                                <strong data-i18n="fact_name_v">Hemraj Timalsaina</strong>
+                            </div>
+                            <div class="fact-row">
+                                <span data-i18n="fact_founder_k">Founder</span>
+                                <strong><a href="https://www.facebook.com/people/Ab-Initio-Institute-of-Law/61575636467426/" target="_blank" rel="noopener noreferrer" data-i18n="fact_founder_v">Ab Initio Institute of Law</a></strong>
+                            </div>
+                            <div class="fact-row">
+                                <span data-i18n="fact_ballb_k">BA.LL.B.</span>
+                                <strong data-i18n="fact_ballb_v">Gandaki University</strong>
+                            </div>
+                            <div class="fact-row">
+                                <span data-i18n="fact_plus2_k">+2 in Law</span>
+                                <strong data-i18n="fact_plus2_v">The Times International College, Dillibazar, Kathmandu</strong>
+                            </div>
+                            <div class="fact-row">
+                                <span data-i18n="fact_see_k">SEE</span>
+                                <strong data-i18n="fact_see_v">Shree Jalpeshwory Secondary School, Binayak, Achham</strong>
+                            </div>
+                            <div class="fact-row">
+                                <span data-i18n="fact_temp_k">Temporary</span>
+                                <strong data-i18n="fact_temp_v">Pokhara, Kaski, Gandaki Province</strong>
+                            </div>
+                            <div class="fact-row">
+                                <span data-i18n="fact_perm_k">Permanent</span>
+                                <strong data-i18n="fact_perm_v">Panchadewal Binayak - 1, Achham, Sudurpashchim</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="dossier-side">
+                        <div class="side-header">
+                            <i class="fas fa-balance-scale"></i>
+                            <h3 data-i18n="pillars_title">Focus Areas</h3>
+                        </div>
+                        <ul class="pillar-list">
+                            <li>
+                                <span>I</span>
+                                <p data-i18n="pillar_1">Ab Initio Institute of Law Leadership</p>
+                            </li>
+                            <li>
+                                <span>II</span>
+                                <p data-i18n="pillar_2">Constitutional & Legal Concepts</p>
+                            </li>
+                            <li>
+                                <span>III</span>
+                                <p data-i18n="pillar_3">Case Analysis & Legal Reasoning</p>
+                            </li>
+                            <li>
+                                <span>IV</span>
+                                <p data-i18n="pillar_4">Law Aspirant Mentorship</p>
+                            </li>
+                            <li>
+                                <span>V</span>
+                                <p data-i18n="pillar_5">Civic & Local Governance</p>
+                            </li>
+                        </ul>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACTIVITY SECTION -->
+        <section id="activity" class="section section-tinted">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-num" data-i18n="act_num">02 / Initiatives & Journey</span>
+                    <h2 class="section-title" data-i18n="act_title">Activities & Milestones</h2>
+                </div>
+
+                <div class="timeline-cards">
+                    <article class="milestone-card">
+                        <div class="milestone-meta">
+                            <span class="tag" data-i18n="m1_tag">Founder</span>
+                            <a href="https://www.facebook.com/people/Ab-Initio-Institute-of-Law/61575636467426/" target="_blank" rel="noopener noreferrer" class="ext-link">
+                                <span data-i18n="m1_link">Ab Initio Institute of Law</span>
+                                <i class="fas fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                        <h3 data-i18n="m1_title">Ab Initio Institute of Law</h3>
+                        <p data-i18n="m1_desc">
+                            Structured legal teaching, core concepts, and student guidance.
+                        </p>
+                    </article>
+
+                    <article class="milestone-card">
+                        <div class="milestone-meta">
+                            <span class="tag" data-i18n="m2_tag">BA.LL.B. • Pokhara</span>
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <h3 data-i18n="m2_title">Gandaki University • Pokhara, Kaski</h3>
+                        <p data-i18n="m2_desc">
+                            Reading BA.LL.B. at Gandaki University; temporarily in Pokhara, Kaski, Gandaki Province.
+                        </p>
+                    </article>
+
+                    <article class="milestone-card">
+                        <div class="milestone-meta">
+                            <span class="tag" data-i18n="m3_tag">Dillibazar & Achham</span>
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3 data-i18n="m3_title">+2 Dillibazar & Panchadewal Binayak-1</h3>
+                        <p data-i18n="m3_desc">
+                            +2 at The Times International College, Dillibazar, Kathmandu; SEE at Shree Jalpeshwory SS, Binayak, Achham; rooted in Panchadewal Binayak - 1.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALLERY SECTION -->
+        <section id="gallery" class="section">
+            <div class="container">
+                <div class="gallery-top">
+                    <div class="section-head">
+                        <span class="section-num" data-i18n="gal_num">03 / Archive</span>
+                        <h2 class="section-title" data-i18n="gal_title">Gallery & Moments</h2>
+                    </div>
+
+                    <div class="filter-tabs" role="tablist">
+                        <button type="button" class="filter-tab active" onclick="filterGallery('all', this)" data-i18n="f_all">All</button>
+                        <button type="button" class="filter-tab" onclick="filterGallery('institute', this)" data-i18n="f_inst">Institute</button>
+                        <button type="button" class="filter-tab" onclick="filterGallery('teaching', this)" data-i18n="f_teach">Teaching</button>
+                        <button type="button" class="filter-tab" onclick="filterGallery('portrait', this)" data-i18n="f_port">Portrait</button>
+                    </div>
+                </div>
+
+                <div class="gallery-grid" id="galleryGrid">
+                    <figure class="gallery-item tall" data-category="institute" onclick="openLightbox(this)">
+                        <img src="logoinitio.jpeg" alt="Ab Initio Institute of Law" onerror="this.src='https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80'">
+                        <figcaption class="gallery-caption">
+                            <span data-i18n="g1_tag">Ab Initio Institute of Law</span>
+                            <h4 data-i18n="g1_title">Founded by Hemraj Timalsaina</h4>
+                            <p data-i18n="g1_desc">Legal Education & Mentorship</p>
+                        </figcaption>
+                    </figure>
+<figure class="gallery-item wide" data-category="institute" onclick="openLightbox(this)">
+    <img src="ht4.jpg" alt="Ab Initio Institute of Law B.A. LL.B. Entrance Preparation" onerror="this.src='https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80'">
+    <figcaption class="gallery-caption">
+        <span data-i18n="g2_tag">B.A. LL.B. Entrance Preparation</span>
+        <h4 data-i18n="g2_title">Choose Law. Choose a Purpose.</h4>
+        <p data-i18n="g2_desc">Ab Initio Institute of Law — Naya Bazar, Pokhara</p>
+    </figcaption>
+</figure>
+                    <figure class="gallery-item" data-category="teaching" onclick="openLightbox(this)">
+                        <img src="ht1.jpeg" alt="Introduction to Law Lecture" onerror="this.src='https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=800&q=80'">
+                        <figcaption class="gallery-caption">
+                            <span data-i18n="g2_tag">Classroom</span>
+                            <h4 data-i18n="g2_title">Introduction to Law</h4>
+                            <p data-i18n="g2_desc">Hemraj Timalsaina</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item" data-category="teaching" onclick="openLightbox(this)">
+                        <img src="ht2.jpeg" alt="Legal Concepts & Discussion" onerror="this.src='https://images.unsplash.com/photo-1589391886645-d51941baf7fb?auto=format&fit=crop&w=800&q=80'">
+                        <figcaption class="gallery-caption">
+                            <span data-i18n="g3_tag">Mentorship</span>
+                            <h4 data-i18n="g3_title">Jurisprudence Discussion</h4>
+                            <p data-i18n="g3_desc">Hemraj Timalsaina</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item wide" data-category="portrait" onclick="openLightbox(this)">
+                        <img src="ht3.jpg" alt="Hemraj Timalsaina Portrait" onerror="this.src='https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1000&q=80'">
+                        <figcaption class="gallery-caption">
+                            <span data-i18n="g4_tag">Portrait</span>
+                            <h4 data-i18n="g4_title">Hemraj Timalsaina</h4>
+                            <p data-i18n="g4_desc">BA.LL.B. • Founder, Ab Initio Institute of Law</p>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+<!-- CONTACT SECTION -->
+        <section id="contact" class="section section-tinted">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-num" data-i18n="con_num">04 / Contact</span>
+                    <h2 class="section-title" data-i18n="con_title">Connect & Inquire</h2>
+                </div>
+
+                <div class="contact-layout">
+                    <div class="contact-card">
+                        <h3 data-i18n="con_box_title">Direct Details</h3>
+                        <p class="contact-lead" data-i18n="con_box_desc">
+                            Ab Initio Institute of Law, BA.LL.B. & inquiries.
+                        </p>
+
+                        <div class="contact-list">
+                            <div class="contact-entry">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <span data-i18n="con_temp_lbl">Temporary Address</span>
+                                    <p data-i18n="con_temp_val">Pokhara, Kaski, Gandaki Province</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-entry">
+                                <i class="fas fa-home"></i>
+                                <div>
+                                    <span data-i18n="con_perm_lbl">Permanent Address</span>
+                                    <p data-i18n="con_perm_val">Panchadewal Binayak - 1, Achham, Sudurpashchim</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-entry">
+                                <i class="fas fa-school"></i>
+                                <div>
+                                    <span data-i18n="con_plus2_lbl">+2 College</span>
+                                    <p data-i18n="con_plus2_val">The Times International College, Dillibazar, Kathmandu</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-entry">
+                                <i class="fas fa-phone-alt"></i>
+                                <div>
+                                    <span data-i18n="con_phone_lbl">Phone</span>
+                                    <div class="copy-row">
+                                        <a href="tel:+9779745602895" id="phoneVal">+977 9745602895</a>
+                                        <button type="button" class="copy-btn" onclick="copyValue('phoneVal', 'phoneMsg')" title="Copy">
+                                            <i class="far fa-copy"></i>
+                                        </button>
+                                    </div>
+                                    <small id="phoneMsg" class="copy-msg"></small>
+                                </div>
+                            </div>
+
+                            <div class="contact-entry">
+                                <i class="far fa-envelope"></i>
+                                <div>
+                                    <span data-i18n="con_email_lbl">Email</span>
+                                    <div class="copy-row">
+                                        <span id="emailVal">hemrajtimilsaina85@gmail.com</span>
+                                        <button type="button" class="copy-btn" onclick="copyValue('emailVal', 'emailMsg')" title="Copy">
+                                            <i class="far fa-copy"></i>
+                                        </button>
+                                    </div>
+                                    <small id="emailMsg" class="copy-msg"></small>
+                                </div>
+                            </div>
+
+                           <!-- Icon-Only Social Links -->
+<div class="social-icons-row">
+    <a href="https://www.facebook.com/profile.php?id=61552085494224"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="social-icon fb"
+       aria-label="Facebook"
+       title="Facebook">
+        <i class="fab fa-facebook-f"></i>
+    </a>
+
+    <a href="https://www.tiktok.com/@htiimilsaina?_r=1&_t=ZS-9Bsf25twWIv"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="social-icon tt"
+       aria-label="TikTok"
+       title="TikTok">
+        <i class="fab fa-tiktok"></i>
+    </a>
+</div>
+                        </div>
+                    </div>
+
+                    <form class="inquiry-form" id="inquiryForm">
+                        <h3 data-i18n="form_title">Send an Inquiry</h3>
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="senderName" data-i18n="f_name_l">Full Name</label>
+                                <input type="text" id="senderName" placeholder="Your full name" data-i18n-placeholder="f_name_p" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="senderEmail" data-i18n="f_email_l">Email Address</label>
+                                <input type="email" id="senderEmail" placeholder="you@example.com" data-i18n-placeholder="f_email_p" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="senderSubject" data-i18n="f_subj_l">Topic</label>
+                            <input type="text" id="senderSubject" placeholder="Ab Initio Institute of Law / BA.LL.B. / Inquiry" data-i18n-placeholder="f_subj_p" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="senderMessage" data-i18n="f_msg_l">Message</label>
+                            <textarea id="senderMessage" rows="4" placeholder="Write your message..." data-i18n-placeholder="f_msg_p" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-crimson btn-full">
+                            <span data-i18n="f_submit">Send Message</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                        <div id="formNote" class="form-note"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-flex">
+            <p data-i18n="foot_left">© 2026 <strong>Hemraj Timalsaina</strong> • Founder, Ab Initio Institute of Law.</p>
+            <p data-i18n="foot_right">Pokhara, Kaski (Gandaki) • Dillibazar, Kathmandu • Panchadewal Binayak-1, Achham</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <button type="button" class="lightbox-close" aria-label="Close">×</button>
+        <div class="lightbox-box">
+            <img id="lightboxImg" src="" alt="Gallery preview">
+            <div class="lightbox-text">
+                <h4 id="lightboxTitle"></h4>
+                <p id="lightboxDesc"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
