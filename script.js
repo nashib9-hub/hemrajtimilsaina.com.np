@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Bilingual Translation (EN / Nepali), Gallery Filter, Progress & Interactions
+   Bilingual Translation (EN / Nepali), Collapsible Dashboard & Interactions
    ========================================================================== */
 
 const FB_URL = "https://www.facebook.com/people/Ab-Initio-Institute-of-Law/61575636467426/";
@@ -7,15 +7,14 @@ const FB_URL = "https://www.facebook.com/people/Ab-Initio-Institute-of-Law/61575
 const i18n = {
     en: {
         ribbon_temp: "Pokhara, Kaski, Gandaki",
-        ribbon_fb: "Ab Initio Institute of Law",
         brand_name: "Hemraj Timalsaina",
         brand_sub: "Ab Initio Institute of Law • BA.LL.B.",
+        dash_btn: "Menu",
         nav_home: "Home",
         nav_about: "About",
         nav_activity: "Activity",
         nav_gallery: "Gallery",
         nav_contact: "Contact",
-        nav_fb_cta: "Institute Page",
         hero_kicker: "Founder, Ab Initio Institute of Law • BA.LL.B.",
         hero_title: "Legal Clarity & Mentorship,<br><span>Hemraj Timalsaina</span>",
         hero_desc: `Founder of <a href="${FB_URL}" target="_blank" rel="noopener noreferrer" class="inline-link"><strong>Ab Initio Institute of Law</strong></a> and <strong>BA.LL.B.</strong> scholar at <strong>Gandaki University</strong>. Temp: <strong>Pokhara, Kaski, Gandaki Province</strong>; Permanent: <strong>Panchadewal Binayak - 1, Achham, Sudurpashchim Province</strong>.`,
@@ -96,8 +95,6 @@ const i18n = {
         con_plus2_val: "The Times International College, Dillibazar, Kathmandu",
         con_phone_lbl: "Phone",
         con_email_lbl: "Email",
-        con_fb_lbl: "Ab Initio Institute of Law",
-        con_fb_val: "Ab Initio Institute of Law",
         form_title: "Send an Inquiry",
         f_name_l: "Full Name",
         f_name_p: "Your full name",
@@ -115,15 +112,14 @@ const i18n = {
     },
     ne: {
         ribbon_temp: "पोखरा, कास्की, गण्डकी",
-        ribbon_fb: "Ab Initio Institute of Law",
         brand_name: "हेमराज तिमिल्सैना",
         brand_sub: "Ab Initio Institute of Law • बी.ए.एल.एल.बी.",
+        dash_btn: "मेनु",
         nav_home: "गृहपृष्ठ",
         nav_about: "परिचय",
         nav_activity: "गतिविधि",
         nav_gallery: "ग्यालरी",
         nav_contact: "सम्पर्क",
-        nav_fb_cta: "संस्थाको पेज",
         hero_kicker: "संस्थापक, Ab Initio Institute of Law • बी.ए.एल.एल.बी.",
         hero_title: "कानुनी स्पष्टता र मार्गदर्शन,<br><span>हेमराज तिमिल्सैना</span>",
         hero_desc: `<a href="${FB_URL}" target="_blank" rel="noopener noreferrer" class="inline-link"><strong>Ab Initio Institute of Law</strong></a> का संस्थापक तथा <strong>गण्डकी विश्वविद्यालय</strong>मा <strong>बी.ए.एल.एल.बी.</strong> अध्ययनरत। अस्थायी: <strong>पोखरा, कास्की, गण्डकी प्रदेश</strong>; स्थायी: <strong>पञ्चदेवल विनायक - १, अछाम, सुदूरपश्चिम प्रदेश</strong>।`,
@@ -204,8 +200,6 @@ const i18n = {
         con_plus2_val: "द टाइम्स इन्टरनेसनल कलेज, डिल्लीबजार, काठमाडौँ",
         con_phone_lbl: "फोन",
         con_email_lbl: "इमेल",
-        con_fb_lbl: "Ab Initio Institute of Law",
-        con_fb_val: "Ab Initio Institute of Law",
         form_title: "सन्देश पठाउनुहोस्",
         f_name_l: "पूरा नाम",
         f_name_p: "आफ्नो पूरा नाम",
@@ -291,32 +285,43 @@ function copyValue(sourceId, msgId) {
 document.addEventListener("DOMContentLoaded", () => {
     setLanguage(activeLang);
 
-    const mobileToggle = document.getElementById("mobileToggle");
-    const navMenu = document.getElementById("navMenu");
+    const dashboardToggle = document.getElementById("dashboardToggle");
+    const dashboardDrawer = document.getElementById("dashboardDrawer");
     const navLinks = document.querySelectorAll(".nav-link");
     const sections = document.querySelectorAll("section[id]");
     const progressBar = document.getElementById("readingProgress");
 
-    if (mobileToggle && navMenu) {
-        mobileToggle.addEventListener("click", () => {
-            navMenu.classList.toggle("open");
-            const icon = mobileToggle.querySelector("i");
-            icon.classList.toggle("fa-bars");
-            icon.classList.toggle("fa-times");
+    function closeDashboard() {
+        if (dashboardDrawer && dashboardToggle) {
+            dashboardDrawer.classList.remove("open");
+            dashboardToggle.setAttribute("aria-expanded", "false");
+        }
+    }
+
+    if (dashboardToggle && dashboardDrawer) {
+        dashboardToggle.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const isOpen = dashboardDrawer.classList.toggle("open");
+            dashboardToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        // Close dashboard when clicking outside
+        document.addEventListener("click", (e) => {
+            if (!dashboardDrawer.contains(e.target) && !dashboardToggle.contains(e.target)) {
+                closeDashboard();
+            }
         });
     }
 
     navLinks.forEach((link) => {
         link.addEventListener("click", (e) => {
-            const id = link.getAttribute("href").replace("#", "");
+            const href = link.getAttribute("href");
+            if (!href || !href.startsWith("#")) return;
+
+            const id = href.replace("#", "");
             const target = document.getElementById(id);
 
-            if (navMenu) navMenu.classList.remove("open");
-            if (mobileToggle) {
-                const icon = mobileToggle.querySelector("i");
-                icon.classList.add("fa-bars");
-                icon.classList.remove("fa-times");
-            }
+            closeDashboard();
 
             if (target) {
                 e.preventDefault();
@@ -334,7 +339,7 @@ document.addEventListener("DOMContentLoaded", () => {
             progressBar.style.width = `${Math.min(100, Math.max(0, (scrollTop / docHeight) * 100))}%`;
         }
 
-        const currentPos = scrollTop + 90;
+        const currentPos = scrollTop + 100;
         sections.forEach((sec) => {
             const top = sec.offsetTop;
             const height = sec.offsetHeight;
@@ -362,6 +367,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
+            closeDashboard();
             document.getElementById("lightbox")?.classList.remove("open");
         }
     });
