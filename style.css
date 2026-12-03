@@ -231,6 +231,7 @@ body.lang-ne h4 {
     font-family: inherit;
     font-size: 0.85rem;
     font-weight: 600;
+    white-space: nowrap;
     cursor: pointer;
     transition: var(--transition);
 }
@@ -248,12 +249,12 @@ body.lang-ne h4 {
     transform: rotate(180deg);
 }
 
-/* Collapsible Dashboard Menu Panel */
+/* Collapsible Vertical Dashboard Menu Panel */
 .dashboard-drawer {
     position: absolute;
     top: calc(100% + 10px);
     right: 0;
-    min-width: 220px;
+    width: 220px;
     background: var(--card-bg);
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -281,36 +282,41 @@ body.lang-ne h4 {
     }
 }
 
-.nav-link {
+.dashboard-drawer .nav-link {
     display: flex;
+    flex-direction: row;
     align-items: center;
+    justify-content: flex-start;
     gap: 0.65rem;
+    width: 100%;
     text-decoration: none;
     color: var(--ink);
     font-weight: 600;
     font-size: 0.92rem;
+    white-space: nowrap;
     padding: 0.55rem 0.85rem;
     border-radius: 8px;
     transition: var(--transition);
 }
 
-.nav-link i {
+.dashboard-drawer .nav-link i {
     width: 16px;
     text-align: center;
     color: var(--gold);
     font-size: 0.88rem;
+    flex-shrink: 0;
 }
 
-.nav-link:hover {
+.dashboard-drawer .nav-link:hover {
     background: var(--parchment-alt);
 }
 
-.nav-link.active {
+.dashboard-drawer .nav-link.active {
     background: var(--crimson);
     color: #FAF7F2;
 }
 
-.nav-link.active i {
+.dashboard-drawer .nav-link.active i {
     color: #F3D59B;
 }
 
@@ -1140,6 +1146,10 @@ body.lang-ne .hero-heading span {
 
     .dashboard-toggle {
         padding: 0.5rem 0.65rem;
+    }
+
+    .dashboard-drawer {
+        width: 200px;
     }
 
     .hero-highlights,
