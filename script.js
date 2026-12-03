@@ -287,7 +287,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const dashboardToggle = document.getElementById("dashboardToggle");
     const dashboardDrawer = document.getElementById("dashboardDrawer");
-    const navLinks = document.querySelectorAll(".nav-link");
+    const navLinks = document.querySelectorAll(".dashboard-drawer .nav-link");
     const sections = document.querySelectorAll("section[id]");
     const progressBar = document.getElementById("readingProgress");
 
@@ -305,7 +305,6 @@ document.addEventListener("DOMContentLoaded", () => {
             dashboardToggle.setAttribute("aria-expanded", String(isOpen));
         });
 
-        // Close dashboard when clicking outside
         document.addEventListener("click", (e) => {
             if (!dashboardDrawer.contains(e.target) && !dashboardToggle.contains(e.target)) {
                 closeDashboard();
