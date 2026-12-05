@@ -102,7 +102,7 @@ const i18n = {
         f_msg_l: "Message",
         f_msg_p: "Write your message...",
         f_submit: "Send Message",
-        foot_left: "© 2026 <strong>Hemraj Timalsaina</strong> • Founder, Ab Initio Institute of Law.",
+        foot_left: "© 2026 <strong>Hemraj Timalsaina</strong>",
         foot_right: "Pokhara, Kaski (Gandaki) • Panchadewal Binayak-1, Achham",
         copied: "Copied",
         submitted: (name) => `Thank you, <strong>${name}</strong>. Message noted.`
@@ -204,7 +204,7 @@ const i18n = {
         f_msg_l: "सन्देश",
         f_msg_p: "सन्देश लेख्नुहोस्...",
         f_submit: "सन्देश पठाउनुहोस्",
-        foot_left: "© २०२६ <strong>हेमराज तिमिल्सैना</strong> • संस्थापक, Ab Initio Institute of Law।",
+        foot_left: "© २०२६ <strong>हेमराज तिमिल्सैना</strong>",
         foot_right: "पोखरा, कास्की (गण्डकी) • पञ्चदेवल विनायक-१, अछाम",
         copied: "कपी भयो",
         submitted: (name) => `धन्यवाद, <strong>${name}</strong>। सन्देश दर्ता भयो।`
