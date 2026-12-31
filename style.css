@@ -1331,3 +1331,72 @@ body.lang-ne .hero-heading span {
         text-align: center;
     }
 }
+.static-hidden {
+    display: none !important;
+}
+
+.static-hidden-admin-preview {
+    opacity: 0.52;
+    outline: 2px dashed #991B1B;
+}
+
+.static-admin-actions {
+    position: relative;
+    z-index: 12;
+    flex-wrap: wrap;
+}
+
+.gallery-item .static-admin-actions {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: auto;
+}
+
+.site-editor-panel {
+    margin-top: 1.5rem;
+    background: var(--card-bg);
+    border: 2px solid var(--crimson);
+    border-radius: var(--radius);
+    padding: 1.4rem 1.6rem;
+}
+
+.site-editor-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.site-editor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem;
+}
+
+.editor-box {
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+}
+
+.editor-box h4 {
+    color: var(--crimson);
+    font-size: 1.15rem;
+    margin-bottom: 0.7rem;
+}
+
+.editor-box-full {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+    .site-editor-grid {
+        grid-template-columns: 1fr;
+    }
+}
