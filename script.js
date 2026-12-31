@@ -291,11 +291,13 @@ function copyValue(sourceId, msgId) {
 }
 
 function openModal(id) {
-    document.getElementById(id).hidden = false;
+    const modal = document.getElementById(id);
+    if (modal) modal.hidden = false;
 }
 
 function closeModal(id) {
-    document.getElementById(id).hidden = true;
+    const modal = document.getElementById(id);
+    if (modal) modal.hidden = true;
 }
 
 function closeModalOnBackdrop(event, id) {
@@ -307,10 +309,11 @@ async function checkAdminSession() {
         const res = await fetch("/api/auth/me", { credentials: "include" });
         const data = await res.json();
         isAdmin = Boolean(data.authenticated);
-        document.getElementById("adminBar").hidden = !isAdmin;
+        const bar = document.getElementById("adminBar");
+        if (bar) bar.hidden = !isAdmin;
         if (isAdmin && data.admin) {
-            document.getElementById("adminIdentity").textContent =
-                `Admin: ${data.admin.name || data.admin.id}`;
+            const idEl = document.getElementById("adminIdentity");
+            if (idEl) idEl.textContent = `Admin: ${data.admin.name || data.admin.id}`;
         }
         renderCmsItems();
     } catch (err) {
@@ -509,15 +512,12 @@ async function deleteItem(id) {
 async function adminLogout() {
     await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
     isAdmin = false;
-    document.getElementById("adminBar").hidden = true;
+    const bar = document.getElementById("adminBar");
+    if (bar) bar.hidden = true;
     renderCmsItems();
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-    setLanguage(activeLang);
-    checkAdminSession();
-    loadCmsItems();
-
+function initApp() {
     const dashboardToggle = document.getElementById("dashboardToggle");
     const dashboardDrawer = document.getElementById("dashboardDrawer");
     const navLinks = document.querySelectorAll(".dashboard-drawer .nav-link");
@@ -525,12 +525,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const progressBar = document.getElementById("readingProgress");
 
     function closeDashboard() {
-        if (dashboardDrawer && dashboardToggle) {
-            dashboardDrawer.classList.remove("open");
-            dashboardToggle.setAttribute("aria-expanded", "false");
-        }
+        dashboardDrawer?.classList.remove("open");
+        dashboardToggle?.setAttribute("aria-expanded", "false");
     }
 
+    // 1. Bind UI controls first so API errors never block them
     if (dashboardToggle && dashboardDrawer) {
         dashboardToggle.addEventListener("click", (e) => {
             e.stopPropagation();
@@ -550,9 +549,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const href = link.getAttribute("href");
             if (!href || !href.startsWith("#")) return;
 
-            const id = href.replace("#", "");
-            const target = document.getElementById(id);
-
+            const target = document.getElementById(href.slice(1));
             closeDashboard();
 
             if (target) {
@@ -597,12 +594,11 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Hidden trigger #1: URL hash #admin or ?admin=1
+    // 2. Hidden login triggers
     if (window.location.hash === "#admin" || new URLSearchParams(window.location.search).get("admin") === "1") {
         openModal("loginModal");
     }
 
-    // Hidden trigger #2: Keyboard shortcut Ctrl + Shift + A
     document.addEventListener("keydown", (e) => {
         if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
             e.preventDefault();
@@ -616,7 +612,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Hidden trigger #3: Triple-click footer copyright
     let clickCount = 0;
     let clickTimer = null;
     document.getElementById("adminFooterTrigger")?.addEventListener("click", () => {
@@ -629,7 +624,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Login Submit
+    // 3. Login form submit
     document.getElementById("loginForm")?.addEventListener("submit", async (e) => {
         e.preventDefault();
         const errBox = document.getElementById("loginError");
@@ -665,7 +660,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Create / Update Submit
+    // 4. Create / Update form submit
     document.getElementById("itemForm")?.addEventListener("submit", async (e) => {
         e.preventDefault();
         const errBox = document.getElementById("itemFormError");
@@ -710,4 +705,10 @@ document.addEventListener("DOMContentLoaded", () => {
             saveBtn.innerHTML = `<i class="fas fa-save"></i> Save Changes`;
         }
     });
-});
+
+    // 5. Apply language & load backend data independently
+    setLanguage(activeLang);
+    Promise.allSettled([checkAdminSession(), loadCmsItems()]);
+}
+
+document.addEventListener("DOMContentLoaded", initApp);
