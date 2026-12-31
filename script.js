@@ -67,7 +67,7 @@ const DEFAULT_I18N = {
         f_subj_p: "Ab Initio Institute of Law / BA.LL.B. / Inquiry", f_msg_l: "Message", f_msg_p: "Write your message...",
         f_submit: "Send Message", foot_left: "© 2026 <strong>Hemraj Timalsaina</strong>",
         foot_right: "Pokhara, Kaski (Gandaki) • Panchadewal Binayak-1, Achham",
-        copied: "Copied", submitted: (name) => `Thank you, <strong>${escapeHtml(name)}</strong>. Message noted.`
+        copied: "Copied", submitted: (name) => `Thank you, <strong>${escapeHtml(name)}</strong>. Message sent.`
     },
     ne: {
         ribbon_temp: "पोखरा, कास्की, गण्डकी",
@@ -110,7 +110,7 @@ const DEFAULT_I18N = {
         f_subj_p: "Ab Initio Institute of Law / बी.ए.एल.एल.बी. / जिज्ञासा", f_msg_l: "सन्देश", f_msg_p: "सन्देश लेख्नुहोस्...",
         f_submit: "सन्देश पठाउनुहोस्", foot_left: "© २०२६ <strong>हेमराज तिमिल्सैना</strong>",
         foot_right: "पोखरा, कास्की (गण्डकी) • पञ्चदेवल विनायक-१, अछाम",
-        copied: "कपी भयो", submitted: (name) => `धन्यवाद, <strong>${escapeHtml(name)}</strong>। सन्देश दर्ता भयो।`
+        copied: "कपी भयो", submitted: (name) => `धन्यवाद, <strong>${escapeHtml(name)}</strong>। सन्देश पठाइयो।`
     }
 };
 
@@ -174,7 +174,13 @@ function toggleSectionEditor(panelId) {
     const panel = document.getElementById(panelId);
     if (!panel || !isAdmin) return;
     panel.hidden = !panel.hidden;
-    if (!panel.hidden) populateSectionForms();
+    if (!panel.hidden) {
+        if (panelId === "adminInquiriesPanel") {
+            loadAdminInquiries();
+        } else {
+            populateSectionForms();
+        }
+    }
 }
 
 function applyContactConfig() {
@@ -370,7 +376,6 @@ function populateSectionForms() {
     const en = { ...DEFAULT_I18N.en, ...(siteConfig.translations?.en || {}) };
     const ne = { ...DEFAULT_I18N.ne, ...(siteConfig.translations?.ne || {}) };
 
-    // About form
     document.getElementById("cfgAboutTitleEn").value = en.about_title || "";
     document.getElementById("cfgAboutTitleNe").value = ne.about_title || "";
     document.getElementById("cfgAboutLeadEn").value = en.about_lead_title || "";
@@ -382,15 +387,12 @@ function populateSectionForms() {
     document.getElementById("cfgSeeEn").value = en.fact_see_v || "";
     document.getElementById("cfgSeeNe").value = ne.fact_see_v || "";
 
-    // Activity form
     document.getElementById("cfgActTitleEn").value = en.act_title || "";
     document.getElementById("cfgActTitleNe").value = ne.act_title || "";
 
-    // Gallery form
     document.getElementById("cfgGalTitleEn").value = en.gal_title || "";
     document.getElementById("cfgGalTitleNe").value = ne.gal_title || "";
 
-    // Contact form
     document.getElementById("cfgConTitleEn").value = en.con_title || "";
     document.getElementById("cfgConTitleNe").value = ne.con_title || "";
     document.getElementById("cfgEmail").value = c.email || "hemrajtimilsaina85@gmail.com";
@@ -508,6 +510,45 @@ function editStaticItem(key) {
     openModal("itemModal");
 }
 
+async function loadAdminInquiries() {
+    const box = document.getElementById("adminInquiriesBox");
+    if (!isAdmin || !box) return;
+    box.innerHTML = `<p class="contact-lead">Loading messages...</p>`;
+    try {
+        const res = await fetch(apiUrl("/api/inquiries"), { credentials: "include" });
+        const data = await parseJsonResponse(res);
+        const list = Array.isArray(data.inquiries) ? data.inquiries : [];
+        if (!list.length) {
+            box.innerHTML = `<p class="contact-lead">No visitor messages yet.</p>`;
+            return;
+        }
+        box.innerHTML = list.map((msg) => `
+            <article class="dynamic-about-item">
+                <span class="tag">${escapeHtml(msg.subject || "Inquiry")}</span>
+                <h4>${escapeHtml(msg.name || "Visitor")} — ${escapeHtml(msg.email || "")}</h4>
+                <p>${escapeHtml(msg.message || "")}</p>
+                <div class="item-admin-actions">
+                    <button type="button" class="btn btn-danger btn-sm" onclick="deleteInquiry('${escapeHtml(msg._id)}')">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </div>
+            </article>
+        `).join("");
+    } catch (err) {
+        box.innerHTML = `<p class="form-note">${escapeHtml(err.message)}</p>`;
+    }
+}
+
+async function deleteInquiry(id) {
+    if (!confirm("Delete this visitor message?")) return;
+    const res = await fetch(apiUrl(`/api/inquiries/${id}`), {
+        method: "DELETE",
+        credentials: "include",
+    });
+    await parseJsonResponse(res);
+    await loadAdminInquiries();
+}
+
 async function checkAdminSession() {
     try {
         const res = await fetch(apiUrl("/api/auth/me"), { credentials: "include" });
@@ -518,6 +559,7 @@ async function checkAdminSession() {
         }
         applyStaticOverridesAndAdminControls();
         renderCmsItems();
+        if (isAdmin) loadAdminInquiries();
     } catch (err) {
         console.error("Auth check failed:", err.message);
     }
@@ -739,11 +781,33 @@ function initApp() {
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    document.getElementById("inquiryForm")?.addEventListener("submit", (e) => {
+    document.getElementById("inquiryForm")?.addEventListener("submit", async (e) => {
         e.preventDefault();
-        const name = document.getElementById("senderName").value.trim();
-        document.getElementById("formNote").innerHTML = getDict(activeLang).submitted(name);
-        e.target.reset();
+        const formNote = document.getElementById("formNote");
+        const btn = document.getElementById("inquirySubmitBtn");
+        const payload = {
+            name: document.getElementById("senderName").value.trim(),
+            email: document.getElementById("senderEmail").value.trim(),
+            subject: document.getElementById("senderSubject").value.trim(),
+            message: document.getElementById("senderMessage").value.trim(),
+        };
+        if (btn) btn.disabled = true;
+        formNote.textContent = "Sending...";
+        try {
+            const res = await fetch(apiUrl("/api/inquiries"), {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+            });
+            await parseJsonResponse(res);
+            formNote.innerHTML = getDict(activeLang).submitted(payload.name);
+            e.target.reset();
+            if (isAdmin) await loadAdminInquiries();
+        } catch (err) {
+            formNote.textContent = err.message;
+        } finally {
+            if (btn) btn.disabled = false;
+        }
     });
 
     if (window.location.hash === "#admin" || new URLSearchParams(window.location.search).get("admin") === "1") {
@@ -798,6 +862,7 @@ function initApp() {
             document.getElementById("adminIdentity").textContent = `Admin: ${data.admin?.name || data.admin?.id || "Admin"}`;
             applyStaticOverridesAndAdminControls();
             renderCmsItems();
+            loadAdminInquiries();
         } catch (err) {
             errBox.textContent = err.message;
             errBox.hidden = false;
