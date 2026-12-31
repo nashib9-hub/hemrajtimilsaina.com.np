@@ -115,14 +115,33 @@ const DEFAULT_I18N = {
 };
 
 const STATIC_ITEM_MAP = {
-    m1: { type: "activity", tag: "m1_tag", title: "m1_title", info: "m1_desc" },
-    m2: { type: "activity", tag: "m2_tag", title: "m2_title", info: "m2_desc" },
-    m3: { type: "activity", tag: "m3_tag", title: "m3_title", info: "m3_desc" },
-    g1: { type: "gallery", tag: "g1_tag", title: "g1_title", info: "g1_desc" },
-    g2: { type: "gallery", tag: "g2_tag", title: "g2_title", info: "g2_desc" },
-    g3: { type: "gallery", tag: "g3_tag", title: "g3_title", info: "g3_desc" },
-    g4: { type: "gallery", tag: "g4_tag", title: "g4_title", info: "g4_desc" },
-    g5: { type: "gallery", tag: "g5_tag", title: "g5_title", info: "g5_desc" },
+    hl_temp: { section: "about", kind: "pair", label: "hl_temp_lbl", value: "hl_temp_val" },
+    hl_home: { section: "about", kind: "pair", label: "hl_home_lbl", value: "hl_home_val" },
+    hero_img: { section: "gallery", kind: "media", title: "brand_name" },
+    fact_name: { section: "about", kind: "pair", label: "fact_name_k", value: "fact_name_v" },
+    fact_founder: { section: "about", kind: "pair", label: "fact_founder_k", value: "fact_founder_v" },
+    fact_ballb: { section: "about", kind: "pair", label: "fact_ballb_k", value: "fact_ballb_v" },
+    fact_plus2: { section: "about", kind: "pair", label: "fact_plus2_k", value: "fact_plus2_v" },
+    fact_see: { section: "about", kind: "pair", label: "fact_see_k", value: "fact_see_v" },
+    pillar_1: { section: "about", kind: "single", title: "pillar_1" },
+    pillar_2: { section: "about", kind: "single", title: "pillar_2" },
+    pillar_3: { section: "about", kind: "single", title: "pillar_3" },
+    pillar_4: { section: "about", kind: "single", title: "pillar_4" },
+    pillar_5: { section: "about", kind: "single", title: "pillar_5" },
+    m1: { section: "activity", kind: "card", tag: "m1_tag", title: "m1_title", info: "m1_desc" },
+    m2: { section: "activity", kind: "card", tag: "m2_tag", title: "m2_title", info: "m2_desc" },
+    m3: { section: "activity", kind: "card", tag: "m3_tag", title: "m3_title", info: "m3_desc" },
+    g1: { section: "gallery", kind: "card", tag: "g1_tag", title: "g1_title", info: "g1_desc" },
+    g2: { section: "gallery", kind: "card", tag: "g2_tag", title: "g2_title", info: "g2_desc" },
+    g3: { section: "gallery", kind: "card", tag: "g3_tag", title: "g3_title", info: "g3_desc" },
+    g4: { section: "gallery", kind: "card", tag: "g4_tag", title: "g4_title", info: "g4_desc" },
+    g5: { section: "gallery", kind: "card", tag: "g5_tag", title: "g5_title", info: "g5_desc" },
+    c_temp: { section: "contact", kind: "contact_text", label: "con_temp_lbl", value: "con_temp_val", configField: "tempAddress" },
+    c_perm: { section: "contact", kind: "contact_text", label: "con_perm_lbl", value: "con_perm_val", configField: "permAddress" },
+    c_plus2: { section: "contact", kind: "contact_text", label: "con_plus2_lbl", value: "con_plus2_val", configField: "plus2College" },
+    c_phone: { section: "contact", kind: "contact_field", label: "con_phone_lbl", field: "phone" },
+    c_email: { section: "contact", kind: "contact_field", label: "con_email_lbl", field: "email" },
+    c_social: { section: "contact", kind: "contact_social" },
 };
 
 let activeLang = localStorage.getItem("ab_initio_lang") || "en";
@@ -151,6 +170,13 @@ async function parseJsonResponse(res) {
     return data;
 }
 
+function toggleSectionEditor(panelId) {
+    const panel = document.getElementById(panelId);
+    if (!panel || !isAdmin) return;
+    panel.hidden = !panel.hidden;
+    if (!panel.hidden) populateSectionForms();
+}
+
 function applyContactConfig() {
     const c = siteConfig.contact || {};
     const email = c.email || "hemrajtimilsaina85@gmail.com";
@@ -175,6 +201,23 @@ function applyContactConfig() {
     if (c.permAddressNe) ne.con_perm_val = c.permAddressNe;
     if (c.plus2CollegeEn) en.con_plus2_val = c.plus2CollegeEn;
     if (c.plus2CollegeNe) ne.con_plus2_val = c.plus2CollegeNe;
+}
+
+function applyAdminVisibility() {
+    const topSession = document.getElementById("adminTopSession");
+    if (topSession) topSession.hidden = !isAdmin;
+
+    document.querySelectorAll("[data-admin-section]").forEach((el) => {
+        el.hidden = !isAdmin;
+    });
+
+    if (!isAdmin) {
+        document.querySelectorAll(".inline-editor-panel").forEach((panel) => {
+            panel.hidden = true;
+        });
+    } else {
+        populateSectionForms();
+    }
 }
 
 function applyStaticOverridesAndAdminControls() {
@@ -226,11 +269,7 @@ function applyStaticOverridesAndAdminControls() {
         }
     });
 
-    const editorPanel = document.getElementById("siteEditorPanel");
-    if (editorPanel) {
-        editorPanel.hidden = !isAdmin;
-        if (isAdmin) populateSiteConfigForm();
-    }
+    applyAdminVisibility();
 }
 
 function setLanguage(lang) {
@@ -326,17 +365,34 @@ function closeModalOnBackdrop(event, id) {
     if (event.target.id === id) closeModal(id);
 }
 
-function scrollToSiteEditor() {
-    const panel = document.getElementById("siteEditorPanel");
-    if (!panel || panel.hidden) return;
-    panel.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-function populateSiteConfigForm() {
+function populateSectionForms() {
     const c = siteConfig.contact || {};
     const en = { ...DEFAULT_I18N.en, ...(siteConfig.translations?.en || {}) };
     const ne = { ...DEFAULT_I18N.ne, ...(siteConfig.translations?.ne || {}) };
 
+    // About form
+    document.getElementById("cfgAboutTitleEn").value = en.about_title || "";
+    document.getElementById("cfgAboutTitleNe").value = ne.about_title || "";
+    document.getElementById("cfgAboutLeadEn").value = en.about_lead_title || "";
+    document.getElementById("cfgAboutLeadNe").value = ne.about_lead_title || "";
+    document.getElementById("cfgBallbEn").value = en.fact_ballb_v || "";
+    document.getElementById("cfgBallbNe").value = ne.fact_ballb_v || "";
+    document.getElementById("cfgFactPlus2En").value = en.fact_plus2_v || "";
+    document.getElementById("cfgFactPlus2Ne").value = ne.fact_plus2_v || "";
+    document.getElementById("cfgSeeEn").value = en.fact_see_v || "";
+    document.getElementById("cfgSeeNe").value = ne.fact_see_v || "";
+
+    // Activity form
+    document.getElementById("cfgActTitleEn").value = en.act_title || "";
+    document.getElementById("cfgActTitleNe").value = ne.act_title || "";
+
+    // Gallery form
+    document.getElementById("cfgGalTitleEn").value = en.gal_title || "";
+    document.getElementById("cfgGalTitleNe").value = ne.gal_title || "";
+
+    // Contact form
+    document.getElementById("cfgConTitleEn").value = en.con_title || "";
+    document.getElementById("cfgConTitleNe").value = ne.con_title || "";
     document.getElementById("cfgEmail").value = c.email || "hemrajtimilsaina85@gmail.com";
     document.getElementById("cfgPhone").value = c.phone || "+977 9745602895";
     document.getElementById("cfgTempEn").value = c.tempAddressEn || en.con_temp_val || "";
@@ -348,26 +404,6 @@ function populateSiteConfigForm() {
     document.getElementById("cfgFacebook").value = c.facebookUrl || "";
     document.getElementById("cfgTiktok").value = c.tiktokUrl || "";
     document.getElementById("cfgInstituteUrl").value = c.instituteUrl || FB_URL;
-
-    document.getElementById("cfgBrandEn").value = en.brand_name || "";
-    document.getElementById("cfgBrandNe").value = ne.brand_name || "";
-    document.getElementById("cfgAboutTitleEn").value = en.about_title || "";
-    document.getElementById("cfgAboutTitleNe").value = ne.about_title || "";
-    document.getElementById("cfgActTitleEn").value = en.act_title || "";
-    document.getElementById("cfgActTitleNe").value = ne.act_title || "";
-    document.getElementById("cfgGalTitleEn").value = en.gal_title || "";
-    document.getElementById("cfgGalTitleNe").value = ne.gal_title || "";
-    document.getElementById("cfgConTitleEn").value = en.con_title || "";
-    document.getElementById("cfgConTitleNe").value = ne.con_title || "";
-    document.getElementById("cfgKickerEn").value = en.hero_kicker || "";
-    document.getElementById("cfgKickerNe").value = ne.hero_kicker || "";
-
-    document.getElementById("cfgBallbEn").value = en.fact_ballb_v || "";
-    document.getElementById("cfgBallbNe").value = ne.fact_ballb_v || "";
-    document.getElementById("cfgFactPlus2En").value = en.fact_plus2_v || "";
-    document.getElementById("cfgFactPlus2Ne").value = ne.fact_plus2_v || "";
-    document.getElementById("cfgSeeEn").value = en.fact_see_v || "";
-    document.getElementById("cfgSeeNe").value = ne.fact_see_v || "";
 }
 
 async function saveSiteConfig(payload) {
@@ -378,7 +414,7 @@ async function saveSiteConfig(payload) {
         body: JSON.stringify(payload),
     });
     const data = await parseJsonResponse(res);
-    siteConfig = data.config;
+    siteConfig = data.config || siteConfig;
     setLanguage(activeLang);
 }
 
@@ -402,6 +438,7 @@ function editStaticItem(key) {
     if (!meta) return;
     const en = { ...DEFAULT_I18N.en, ...(siteConfig.translations?.en || {}) };
     const ne = { ...DEFAULT_I18N.ne, ...(siteConfig.translations?.ne || {}) };
+    const c = siteConfig.contact || {};
 
     document.getElementById("itemForm").reset();
     document.getElementById("itemId").value = "";
@@ -409,14 +446,63 @@ function editStaticItem(key) {
     document.getElementById("removeMediaFlag").value = "false";
     document.getElementById("itemMetaRow").style.display = "none";
     document.getElementById("itemLinkGroup").style.display = "none";
-    document.getElementById("itemModalTitle").textContent = `Edit Built-in Item (${key.toUpperCase()})`;
+    document.getElementById("itemModalTitle").textContent = `Edit ${meta.section.charAt(0).toUpperCase() + meta.section.slice(1)} Item`;
 
-    document.getElementById("itemTitleEn").value = en[meta.title] || "";
-    document.getElementById("itemTitleNe").value = ne[meta.title] || "";
-    document.getElementById("itemTagEn").value = en[meta.tag] || "";
-    document.getElementById("itemTagNe").value = ne[meta.tag] || "";
-    document.getElementById("itemInfoEn").value = en[meta.info] || "";
-    document.getElementById("itemInfoNe").value = ne[meta.info] || "";
+    if (meta.kind === "contact_field") {
+        const currentVal = c[meta.field] || (meta.field === "email" ? "hemrajtimilsaina85@gmail.com" : "+977 9745602895");
+        document.getElementById("itemTitleEn").value = currentVal;
+        document.getElementById("itemTitleNe").value = currentVal;
+        document.getElementById("itemTagRow").style.display = "none";
+        document.getElementById("itemInfoRow").style.display = "none";
+        document.getElementById("itemMediaGroup").style.display = "none";
+    } else if (meta.kind === "contact_social") {
+        document.getElementById("itemTitleEn").value = c.facebookUrl || "";
+        document.getElementById("itemTitleNe").value = c.tiktokUrl || "";
+        document.getElementById("itemTagRow").style.display = "none";
+        document.getElementById("itemInfoRow").style.display = "none";
+        document.getElementById("itemMediaGroup").style.display = "none";
+        document.getElementById("itemLinkGroup").style.display = "";
+        document.getElementById("itemLinkUrl").value = c.instituteUrl || FB_URL;
+    } else if (meta.kind === "contact_text") {
+        document.getElementById("itemTagRow").style.display = "";
+        document.getElementById("itemInfoRow").style.display = "none";
+        document.getElementById("itemMediaGroup").style.display = "none";
+        document.getElementById("itemTagEn").value = en[meta.label] || "";
+        document.getElementById("itemTagNe").value = ne[meta.label] || "";
+        document.getElementById("itemTitleEn").value = c[`${meta.configField}En`] || en[meta.value] || "";
+        document.getElementById("itemTitleNe").value = c[`${meta.configField}Ne`] || ne[meta.value] || "";
+    } else if (meta.kind === "pair") {
+        document.getElementById("itemTagRow").style.display = "";
+        document.getElementById("itemInfoRow").style.display = "none";
+        document.getElementById("itemMediaGroup").style.display = "none";
+        document.getElementById("itemTagEn").value = en[meta.label] || "";
+        document.getElementById("itemTagNe").value = ne[meta.label] || "";
+        document.getElementById("itemTitleEn").value = en[meta.value] || "";
+        document.getElementById("itemTitleNe").value = ne[meta.value] || "";
+    } else if (meta.kind === "single") {
+        document.getElementById("itemTagRow").style.display = "none";
+        document.getElementById("itemInfoRow").style.display = "none";
+        document.getElementById("itemMediaGroup").style.display = "none";
+        document.getElementById("itemTitleEn").value = en[meta.title] || "";
+        document.getElementById("itemTitleNe").value = ne[meta.title] || "";
+    } else if (meta.kind === "media") {
+        document.getElementById("itemTagRow").style.display = "none";
+        document.getElementById("itemInfoRow").style.display = "none";
+        document.getElementById("itemMediaGroup").style.display = "";
+        document.getElementById("itemTitleEn").value = en[meta.title] || "";
+        document.getElementById("itemTitleNe").value = ne[meta.title] || "";
+    } else {
+        document.getElementById("itemTagRow").style.display = "";
+        document.getElementById("itemInfoRow").style.display = "";
+        document.getElementById("itemMediaGroup").style.display = "";
+        document.getElementById("itemTitleEn").value = en[meta.title] || "";
+        document.getElementById("itemTitleNe").value = ne[meta.title] || "";
+        document.getElementById("itemTagEn").value = en[meta.tag] || "";
+        document.getElementById("itemTagNe").value = ne[meta.tag] || "";
+        document.getElementById("itemInfoEn").value = en[meta.info] || "";
+        document.getElementById("itemInfoNe").value = ne[meta.info] || "";
+    }
+
     document.getElementById("currentMediaPreview").hidden = true;
     document.getElementById("itemFormError").hidden = true;
     openModal("itemModal");
@@ -427,7 +513,6 @@ async function checkAdminSession() {
         const res = await fetch(apiUrl("/api/auth/me"), { credentials: "include" });
         const data = await parseJsonResponse(res);
         isAdmin = Boolean(data.authenticated);
-        document.getElementById("adminBar").hidden = !isAdmin;
         if (isAdmin && data.admin) {
             document.getElementById("adminIdentity").textContent = `Admin: ${data.admin.name || data.admin.id}`;
         }
@@ -529,9 +614,12 @@ function openItemModal(defaultSection = "about") {
     document.getElementById("staticEditKey").value = "";
     document.getElementById("removeMediaFlag").value = "false";
     document.getElementById("itemMetaRow").style.display = "";
+    document.getElementById("itemTagRow").style.display = "";
+    document.getElementById("itemInfoRow").style.display = "";
     document.getElementById("itemLinkGroup").style.display = "";
+    document.getElementById("itemMediaGroup").style.display = "";
     document.getElementById("itemSection").value = defaultSection;
-    document.getElementById("itemModalTitle").textContent = "Add New Item";
+    document.getElementById("itemModalTitle").textContent = `Add ${defaultSection.charAt(0).toUpperCase() + defaultSection.slice(1)} Item`;
     document.getElementById("currentMediaPreview").hidden = true;
     document.getElementById("itemFormError").hidden = true;
     openModal("itemModal");
@@ -545,7 +633,10 @@ function editItem(id) {
     document.getElementById("staticEditKey").value = "";
     document.getElementById("removeMediaFlag").value = "false";
     document.getElementById("itemMetaRow").style.display = "";
+    document.getElementById("itemTagRow").style.display = "";
+    document.getElementById("itemInfoRow").style.display = "";
     document.getElementById("itemLinkGroup").style.display = "";
+    document.getElementById("itemMediaGroup").style.display = "";
     document.getElementById("itemSection").value = item.section || "about";
     document.getElementById("itemCategory").value = item.category || "general";
     document.getElementById("itemOrder").value = item.order ?? 0;
@@ -592,7 +683,6 @@ async function adminLogout() {
         console.error("Logout request failed:", err.message);
     }
     isAdmin = false;
-    document.getElementById("adminBar").hidden = true;
     applyStaticOverridesAndAdminControls();
     renderCmsItems();
 }
@@ -705,7 +795,6 @@ function initApp() {
             isAdmin = true;
             e.target.reset();
             closeModal("loginModal");
-            document.getElementById("adminBar").hidden = false;
             document.getElementById("adminIdentity").textContent = `Admin: ${data.admin?.name || data.admin?.id || "Admin"}`;
             applyStaticOverridesAndAdminControls();
             renderCmsItems();
@@ -717,11 +806,72 @@ function initApp() {
         }
     });
 
-    document.getElementById("siteConfigForm")?.addEventListener("submit", async (e) => {
+    document.getElementById("aboutConfigForm")?.addEventListener("submit", async (e) => {
         e.preventDefault();
-        const statusEl = document.getElementById("siteConfigStatus");
-        const btn = document.getElementById("saveSiteConfigBtn");
-        btn.disabled = true;
+        const statusEl = document.getElementById("aboutConfigStatus");
+        statusEl.textContent = "Saving...";
+        try {
+            await saveSiteConfig({
+                translations: {
+                    en: {
+                        about_title: document.getElementById("cfgAboutTitleEn").value.trim(),
+                        about_lead_title: document.getElementById("cfgAboutLeadEn").value.trim(),
+                        fact_ballb_v: document.getElementById("cfgBallbEn").value.trim(),
+                        fact_plus2_v: document.getElementById("cfgFactPlus2En").value.trim(),
+                        fact_see_v: document.getElementById("cfgSeeEn").value.trim(),
+                    },
+                    ne: {
+                        about_title: document.getElementById("cfgAboutTitleNe").value.trim(),
+                        about_lead_title: document.getElementById("cfgAboutLeadNe").value.trim(),
+                        fact_ballb_v: document.getElementById("cfgBallbNe").value.trim(),
+                        fact_plus2_v: document.getElementById("cfgFactPlus2Ne").value.trim(),
+                        fact_see_v: document.getElementById("cfgSeeNe").value.trim(),
+                    },
+                },
+            });
+            statusEl.textContent = "Saved About details.";
+        } catch (err) {
+            statusEl.textContent = err.message;
+        }
+    });
+
+    document.getElementById("activityConfigForm")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const statusEl = document.getElementById("activityConfigStatus");
+        statusEl.textContent = "Saving...";
+        try {
+            await saveSiteConfig({
+                translations: {
+                    en: { act_title: document.getElementById("cfgActTitleEn").value.trim() },
+                    ne: { act_title: document.getElementById("cfgActTitleNe").value.trim() },
+                },
+            });
+            statusEl.textContent = "Saved Activity title.";
+        } catch (err) {
+            statusEl.textContent = err.message;
+        }
+    });
+
+    document.getElementById("galleryConfigForm")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const statusEl = document.getElementById("galleryConfigStatus");
+        statusEl.textContent = "Saving...";
+        try {
+            await saveSiteConfig({
+                translations: {
+                    en: { gal_title: document.getElementById("cfgGalTitleEn").value.trim() },
+                    ne: { gal_title: document.getElementById("cfgGalTitleNe").value.trim() },
+                },
+            });
+            statusEl.textContent = "Saved Gallery title.";
+        } catch (err) {
+            statusEl.textContent = err.message;
+        }
+    });
+
+    document.getElementById("contactConfigForm")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const statusEl = document.getElementById("contactConfigStatus");
         statusEl.textContent = "Saving...";
         try {
             await saveSiteConfig({
@@ -739,35 +889,13 @@ function initApp() {
                     instituteUrl: document.getElementById("cfgInstituteUrl").value.trim(),
                 },
                 translations: {
-                    en: {
-                        brand_name: document.getElementById("cfgBrandEn").value.trim(),
-                        about_title: document.getElementById("cfgAboutTitleEn").value.trim(),
-                        act_title: document.getElementById("cfgActTitleEn").value.trim(),
-                        gal_title: document.getElementById("cfgGalTitleEn").value.trim(),
-                        con_title: document.getElementById("cfgConTitleEn").value.trim(),
-                        hero_kicker: document.getElementById("cfgKickerEn").value.trim(),
-                        fact_ballb_v: document.getElementById("cfgBallbEn").value.trim(),
-                        fact_plus2_v: document.getElementById("cfgFactPlus2En").value.trim(),
-                        fact_see_v: document.getElementById("cfgSeeEn").value.trim(),
-                    },
-                    ne: {
-                        brand_name: document.getElementById("cfgBrandNe").value.trim(),
-                        about_title: document.getElementById("cfgAboutTitleNe").value.trim(),
-                        act_title: document.getElementById("cfgActTitleNe").value.trim(),
-                        gal_title: document.getElementById("cfgGalTitleNe").value.trim(),
-                        con_title: document.getElementById("cfgConTitleNe").value.trim(),
-                        hero_kicker: document.getElementById("cfgKickerNe").value.trim(),
-                        fact_ballb_v: document.getElementById("cfgBallbNe").value.trim(),
-                        fact_plus2_v: document.getElementById("cfgFactPlus2Ne").value.trim(),
-                        fact_see_v: document.getElementById("cfgSeeNe").value.trim(),
-                    },
+                    en: { con_title: document.getElementById("cfgConTitleEn").value.trim() },
+                    ne: { con_title: document.getElementById("cfgConTitleNe").value.trim() },
                 },
             });
-            statusEl.textContent = "Saved all titles, data, and contact details.";
+            statusEl.textContent = "Saved Contact details.";
         } catch (err) {
             statusEl.textContent = err.message;
-        } finally {
-            btn.disabled = false;
         }
     });
 
@@ -792,12 +920,50 @@ function initApp() {
         try {
             if (staticKey) {
                 const meta = STATIC_ITEM_MAP[staticKey];
-                await saveSiteConfig({
-                    translations: {
-                        en: { [meta.title]: titleEn, [meta.tag]: tagEn, [meta.info]: infoEn },
-                        ne: { [meta.title]: titleNe, [meta.tag]: tagNe, [meta.info]: infoNe },
-                    },
-                });
+                if (meta.kind === "contact_field") {
+                    await saveSiteConfig({ contact: { [meta.field]: titleEn } });
+                } else if (meta.kind === "contact_social") {
+                    await saveSiteConfig({
+                        contact: {
+                            facebookUrl: titleEn,
+                            tiktokUrl: titleNe,
+                            instituteUrl: document.getElementById("itemLinkUrl").value.trim(),
+                        },
+                    });
+                } else if (meta.kind === "contact_text") {
+                    await saveSiteConfig({
+                        contact: {
+                            [`${meta.configField}En`]: titleEn,
+                            [`${meta.configField}Ne`]: titleNe,
+                        },
+                        translations: {
+                            en: { [meta.label]: tagEn, [meta.value]: titleEn },
+                            ne: { [meta.label]: tagNe, [meta.value]: titleNe },
+                        },
+                    });
+                } else if (meta.kind === "pair") {
+                    await saveSiteConfig({
+                        translations: {
+                            en: { [meta.label]: tagEn, [meta.value]: titleEn },
+                            ne: { [meta.label]: tagNe, [meta.value]: titleNe },
+                        },
+                    });
+                } else if (meta.kind === "single" || meta.kind === "media") {
+                    await saveSiteConfig({
+                        translations: {
+                            en: { [meta.title]: titleEn },
+                            ne: { [meta.title]: titleNe },
+                        },
+                    });
+                } else {
+                    await saveSiteConfig({
+                        translations: {
+                            en: { [meta.title]: titleEn, [meta.tag]: tagEn, [meta.info]: infoEn },
+                            ne: { [meta.title]: titleNe, [meta.tag]: tagNe, [meta.info]: infoNe },
+                        },
+                    });
+                }
+
                 if (mediaFile) {
                     const fd = new FormData();
                     fd.append("media", mediaFile);
@@ -807,7 +973,7 @@ function initApp() {
                         body: fd,
                     });
                     const upData = await parseJsonResponse(upRes);
-                    siteConfig = upData.config;
+                    siteConfig = upData.config || siteConfig;
                     setLanguage(activeLang);
                 }
             } else {
