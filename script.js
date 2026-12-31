@@ -2,10 +2,10 @@
    Bilingual Translation (EN / Nepali), Collapsible Dashboard,
    Hidden Admin Auth (Render Env) & MongoDB/Cloudinary CRUD
    ========================================================================== */
-const API_BASE = "https://hemrajtimilsainabackend-1.onrender.com";
-const apiUrl = (path) => `${API_BASE}${path}`;
 
 const FB_URL = "https://www.facebook.com/people/Ab-Initio-Institute-of-Law/61575636467426/";
+const API_BASE = (window.API_BASE || "https://hemrajtimilsainabackend.onrender.com").replace(/\/$/, "");
+const apiUrl = (path) => `${API_BASE}${path}`;
 
 const i18n = {
     en: {
@@ -202,12 +202,12 @@ let isAdmin = false;
 let activeGalleryFilter = "all";
 
 function escapeHtml(str = "") {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;"); // or "&#x27;" / "&apos;" (HTML5)
+    return String(str)
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """)
+        .replace(/'/g, "'");
 }
 
 async function parseJsonResponse(res) {
@@ -329,7 +329,7 @@ function closeModalOnBackdrop(event, id) {
 
 async function checkAdminSession() {
     try {
-        const res = await fetch("/api/auth/me", { credentials: "include" });
+        const res = await fetch(apiUrl("/api/auth/me"), { credentials: "include" });
         const data = await parseJsonResponse(res);
         isAdmin = Boolean(data.authenticated);
         const bar = document.getElementById("adminBar");
@@ -346,7 +346,7 @@ async function checkAdminSession() {
 
 async function loadCmsItems() {
     try {
-        const res = await fetch("/api/items", { credentials: "include" });
+        const res = await fetch(apiUrl("/api/items"), { credentials: "include" });
         const data = await parseJsonResponse(res);
         cmsItems = Array.isArray(data.items) ? data.items : [];
         renderCmsItems();
@@ -519,7 +519,7 @@ function markRemoveMedia() {
 async function deleteItem(id) {
     if (!confirm("Delete this item permanently from MongoDB and Cloudinary?")) return;
     try {
-        const res = await fetch(`/api/items/${id}`, {
+        const res = await fetch(apiUrl(`/api/items/${id}`), {
             method: "DELETE",
             credentials: "include",
         });
@@ -533,7 +533,10 @@ async function deleteItem(id) {
 
 async function adminLogout() {
     try {
-        const res = await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
+        const res = await fetch(apiUrl("/api/auth/logout"), {
+            method: "POST",
+            credentials: "include",
+        });
         await parseJsonResponse(res);
     } catch (err) {
         console.error("Logout warning:", err.message);
@@ -657,7 +660,7 @@ function initApp() {
         btn.disabled = true;
 
         try {
-            const res = await fetch("/api/auth/login", {
+            const res = await fetch(apiUrl("/api/auth/login"), {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 credentials: "include",
@@ -709,7 +712,7 @@ function initApp() {
         if (mediaFile) formData.append("media", mediaFile);
 
         try {
-            const res = await fetch(id ? `/api/items/${id}` : "/api/items", {
+            const res = await fetch(apiUrl(id ? `/api/items/${id}` : "/api/items"), {
                 method: id ? "PUT" : "POST",
                 credentials: "include",
                 body: formData,
