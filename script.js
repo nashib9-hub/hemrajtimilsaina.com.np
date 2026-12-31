@@ -2,6 +2,8 @@
    Bilingual Translation (EN / Nepali), Collapsible Dashboard,
    Hidden Admin Auth (Render Env) & MongoDB/Cloudinary CRUD
    ========================================================================== */
+const API_BASE = "https://hemrajtimilsainabackend-1.onrender.com";
+const apiUrl = (path) => `${API_BASE}${path}`;
 
 const FB_URL = "https://www.facebook.com/people/Ab-Initio-Institute-of-Law/61575636467426/";
 
