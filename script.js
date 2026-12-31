@@ -208,6 +208,27 @@ function escapeHtml(str = "") {
     .replace(/'/g, "&#39;"); // or "&#x27;" / "&apos;" (HTML5)
 }
 
+async function parseJsonResponse(res) {
+    const contentType = res.headers.get("content-type") || "";
+    const rawText = await res.text();
+    let data = {};
+
+    if (contentType.includes("application/json")) {
+        data = rawText ? JSON.parse(rawText) : {};
+    } else {
+        const snippet = rawText.replace(/\s+/g, " ").trim().slice(0, 120);
+        throw new Error(
+            `Expected JSON (HTTP ${res.status}), got ${contentType || "non-JSON"}: ${snippet || "empty body"}`
+        );
+    }
+
+    if (!res.ok) {
+        throw new Error(data.error || `Request failed with HTTP ${res.status}.`);
+    }
+
+    return data;
+}
+
 function setLanguage(lang) {
     activeLang = lang;
     localStorage.setItem("ab_initio_lang", lang);
@@ -307,7 +328,7 @@ function closeModalOnBackdrop(event, id) {
 async function checkAdminSession() {
     try {
         const res = await fetch("/api/auth/me", { credentials: "include" });
-        const data = await res.json();
+        const data = await parseJsonResponse(res);
         isAdmin = Boolean(data.authenticated);
         const bar = document.getElementById("adminBar");
         if (bar) bar.hidden = !isAdmin;
@@ -317,18 +338,18 @@ async function checkAdminSession() {
         }
         renderCmsItems();
     } catch (err) {
-        console.error("Auth check failed:", err);
+        console.error("Auth check failed:", err.message);
     }
 }
 
 async function loadCmsItems() {
     try {
         const res = await fetch("/api/items", { credentials: "include" });
-        const data = await res.json();
+        const data = await parseJsonResponse(res);
         cmsItems = Array.isArray(data.items) ? data.items : [];
         renderCmsItems();
     } catch (err) {
-        console.error("Failed to fetch items:", err);
+        console.error("Failed to fetch items:", err.message);
     }
 }
 
@@ -500,8 +521,7 @@ async function deleteItem(id) {
             method: "DELETE",
             credentials: "include",
         });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Delete failed.");
+        await parseJsonResponse(res);
         cmsItems = cmsItems.filter((i) => i._id !== id);
         renderCmsItems();
     } catch (err) {
@@ -510,7 +530,12 @@ async function deleteItem(id) {
 }
 
 async function adminLogout() {
-    await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
+    try {
+        const res = await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
+        await parseJsonResponse(res);
+    } catch (err) {
+        console.error("Logout warning:", err.message);
+    }
     isAdmin = false;
     const bar = document.getElementById("adminBar");
     if (bar) bar.hidden = true;
@@ -529,7 +554,6 @@ function initApp() {
         dashboardToggle?.setAttribute("aria-expanded", "false");
     }
 
-    // 1. Bind UI controls first so API errors never block them
     if (dashboardToggle && dashboardDrawer) {
         dashboardToggle.addEventListener("click", (e) => {
             e.stopPropagation();
@@ -594,7 +618,6 @@ function initApp() {
         });
     }
 
-    // 2. Hidden login triggers
     if (window.location.hash === "#admin" || new URLSearchParams(window.location.search).get("admin") === "1") {
         openModal("loginModal");
     }
@@ -624,7 +647,6 @@ function initApp() {
         }
     });
 
-    // 3. Login form submit
     document.getElementById("loginForm")?.addEventListener("submit", async (e) => {
         e.preventDefault();
         const errBox = document.getElementById("loginError");
@@ -642,8 +664,7 @@ function initApp() {
                     password: document.getElementById("loginPassword").value,
                 }),
             });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error || "Invalid credentials.");
+            const data = await parseJsonResponse(res);
 
             isAdmin = true;
             document.getElementById("loginForm").reset();
@@ -660,7 +681,6 @@ function initApp() {
         }
     });
 
-    // 4. Create / Update form submit
     document.getElementById("itemForm")?.addEventListener("submit", async (e) => {
         e.preventDefault();
         const errBox = document.getElementById("itemFormError");
@@ -692,8 +712,7 @@ function initApp() {
                 credentials: "include",
                 body: formData,
             });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error || "Save failed.");
+            await parseJsonResponse(res);
 
             await loadCmsItems();
             closeModal("itemModal");
@@ -706,7 +725,6 @@ function initApp() {
         }
     });
 
-    // 5. Apply language & load backend data independently
     setLanguage(activeLang);
     Promise.allSettled([checkAdminSession(), loadCmsItems()]);
 }
