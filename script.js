@@ -2,6 +2,29 @@ const FB_URL = "https://www.facebook.com/people/Ab-Initio-Institute-of-Law/61575
 const API_BASE = (window.API_BASE || "https://hemrajtimilsainabackend.onrender.com").replace(/\/$/, "");
 const apiUrl = (path) => `${API_BASE}${path}`;
 
+function escapeHtml(str = "") {
+    return String(str)
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """)
+        .replace(/'/g, "'");
+}
+
+function safeUrl(url = "") {
+    const trimmed = String(url).trim();
+    if (!trimmed) return "";
+    try {
+        const parsed = new URL(trimmed, window.location.origin);
+        if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+            return parsed.href;
+        }
+    } catch {
+        return "";
+    }
+    return "";
+}
+
 const DEFAULT_I18N = {
     en: {
         ribbon_temp: "Pokhara, Kaski, Gandaki",
@@ -44,7 +67,7 @@ const DEFAULT_I18N = {
         f_subj_p: "Ab Initio Institute of Law / BA.LL.B. / Inquiry", f_msg_l: "Message", f_msg_p: "Write your message...",
         f_submit: "Send Message", foot_left: "© 2026 <strong>Hemraj Timalsaina</strong>",
         foot_right: "Pokhara, Kaski (Gandaki) • Panchadewal Binayak-1, Achham",
-        copied: "Copied", submitted: (name) => `Thank you, <strong>${name}</strong>. Message noted.`
+        copied: "Copied", submitted: (name) => `Thank you, <strong>${escapeHtml(name)}</strong>. Message noted.`
     },
     ne: {
         ribbon_temp: "पोखरा, कास्की, गण्डकी",
@@ -87,7 +110,7 @@ const DEFAULT_I18N = {
         f_subj_p: "Ab Initio Institute of Law / बी.ए.एल.एल.बी. / जिज्ञासा", f_msg_l: "सन्देश", f_msg_p: "सन्देश लेख्नुहोस्...",
         f_submit: "सन्देश पठाउनुहोस्", foot_left: "© २०२६ <strong>हेमराज तिमिल्सैना</strong>",
         foot_right: "पोखरा, कास्की (गण्डकी) • पञ्चदेवल विनायक-१, अछाम",
-        copied: "कपी भयो", submitted: (name) => `धन्यवाद, <strong>${name}</strong>। सन्देश दर्ता भयो।`
+        copied: "कपी भयो", submitted: (name) => `धन्यवाद, <strong>${escapeHtml(name)}</strong>। सन्देश दर्ता भयो।`
     }
 };
 
@@ -113,15 +136,6 @@ let siteConfig = {
 let isAdmin = false;
 let activeGalleryFilter = "all";
 
-function escapeHtml(str = "") {
-    return String(str)
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-        .replace(/"/g, """)
-        .replace(/'/g, "'");
-}
-
 function getDict(lang) {
     return {
         ...DEFAULT_I18N[lang],
@@ -141,9 +155,9 @@ function applyContactConfig() {
     const c = siteConfig.contact || {};
     const email = c.email || "hemrajtimilsaina85@gmail.com";
     const phone = c.phone || "+977 9745602895";
-    const fb = c.facebookUrl || "https://www.facebook.com/profile.php?id=61552085494224";
-    const tt = c.tiktokUrl || "https://www.tiktok.com/@htiimilsaina?_r=1&_t=ZS-9Bsf25twWIv";
-    const inst = c.instituteUrl || FB_URL;
+    const fb = safeUrl(c.facebookUrl) || "https://www.facebook.com/profile.php?id=61552085494224";
+    const tt = safeUrl(c.tiktokUrl) || "https://www.tiktok.com/@htiimilsaina?_r=1&_t=ZS-9Bsf25twWIv";
+    const inst = safeUrl(c.instituteUrl) || FB_URL;
 
     document.querySelectorAll('[data-contact-text="email"]').forEach((el) => { el.textContent = email; });
     document.querySelectorAll('[data-contact-text="phone"]').forEach((el) => { el.textContent = phone; });
@@ -174,20 +188,21 @@ function applyStaticOverridesAndAdminControls() {
         el.classList.toggle("static-hidden-admin-preview", isHidden && isAdmin);
 
         const overrideMedia = mediaOverrides[key];
-        if (overrideMedia?.url) {
+        const safeMediaUrl = safeUrl(overrideMedia?.url);
+        if (safeMediaUrl) {
             const existingImg = el.querySelector("img");
             const existingVid = el.querySelector("video");
             if (overrideMedia.mediaType === "video") {
                 if (existingImg) existingImg.remove();
                 const vid = existingVid || document.createElement("video");
-                vid.src = overrideMedia.url;
+                vid.src = safeMediaUrl;
                 vid.muted = true;
                 vid.loop = true;
                 vid.playsInline = true;
                 if (!existingVid) el.prepend(vid);
             } else {
                 if (existingVid) existingVid.remove();
-                if (existingImg) existingImg.src = overrideMedia.url;
+                if (existingImg) existingImg.src = safeMediaUrl;
             }
         }
 
@@ -200,10 +215,10 @@ function applyStaticOverridesAndAdminControls() {
                 el.appendChild(bar);
             }
             bar.innerHTML = `
-                <button type="button" class="btn btn-outline btn-sm" onclick="editStaticItem('${key}')"><i class="fas fa-pen"></i> Edit</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="editStaticItem('${escapeHtml(key)}')"><i class="fas fa-pen"></i> Edit</button>
                 ${isHidden
-                    ? `<button type="button" class="btn btn-crimson btn-sm" onclick="restoreStaticItem('${key}')"><i class="fas fa-eye"></i> Restore</button>`
-                    : `<button type="button" class="btn btn-danger btn-sm" onclick="hideStaticItem('${key}')"><i class="fas fa-trash"></i> Delete</button>`
+                    ? `<button type="button" class="btn btn-crimson btn-sm" onclick="restoreStaticItem('${escapeHtml(key)}')"><i class="fas fa-eye"></i> Restore</button>`
+                    : `<button type="button" class="btn btn-danger btn-sm" onclick="hideStaticItem('${escapeHtml(key)}')"><i class="fas fa-trash"></i> Delete</button>`
                 }
             `;
         } else if (bar) {
@@ -447,20 +462,22 @@ async function loadCmsItems() {
 
 function adminButtonsHtml(id) {
     if (!isAdmin) return "";
+    const safeId = escapeHtml(id);
     return `
         <div class="item-admin-actions" onclick="event.stopPropagation()">
-            <button type="button" class="btn btn-outline btn-sm" onclick="editItem('${id}')"><i class="fas fa-pen"></i> Edit</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="deleteItem('${id}')"><i class="fas fa-trash"></i> Delete</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="editItem('${safeId}')"><i class="fas fa-pen"></i> Edit</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteItem('${safeId}')"><i class="fas fa-trash"></i> Delete</button>
         </div>
     `;
 }
 
 function mediaEmbedHtml(item) {
-    if (!item.mediaUrl || item.mediaType === "none") return "";
+    const mediaUrl = safeUrl(item.mediaUrl);
+    if (!mediaUrl || item.mediaType === "none") return "";
     if (item.mediaType === "video") {
-        return `<div class="item-media-embed"><video src="${escapeHtml(item.mediaUrl)}" controls playsinline></video></div>`;
+        return `<div class="item-media-embed"><video src="${escapeHtml(mediaUrl)}" controls playsinline></video></div>`;
     }
-    return `<div class="item-media-embed"><img src="${escapeHtml(item.mediaUrl)}" alt="${escapeHtml(item.titleEn)}"></div>`;
+    return `<div class="item-media-embed"><img src="${escapeHtml(mediaUrl)}" alt="${escapeHtml(item.titleEn)}"></div>`;
 }
 
 function renderCmsItems() {
@@ -472,7 +489,8 @@ function renderCmsItems() {
             const tag = isNe ? (item.tagNe || item.tagEn) : (item.tagEn || item.tagNe);
             const title = isNe ? item.titleNe : item.titleEn;
             const info = isNe ? (item.infoNe || item.infoEn) : (item.infoEn || item.infoNe);
-            const link = item.linkUrl ? `<a href="${escapeHtml(item.linkUrl)}" target="_blank" rel="noopener noreferrer" class="ext-link"><i class="fas fa-arrow-up-right-from-square"></i> ${isNe ? "लिङ्क खोल्नुहोस्" : "Open Link"}</a>` : "";
+            const linkUrl = safeUrl(item.linkUrl);
+            const link = linkUrl ? `<a href="${escapeHtml(linkUrl)}" target="_blank" rel="noopener noreferrer" class="ext-link"><i class="fas fa-arrow-up-right-from-square"></i> ${isNe ? "लिङ्क खोल्नुहोस्" : "Open Link"}</a>` : "";
             return `<article class="dynamic-about-item">${tag ? `<span class="tag">${escapeHtml(tag)}</span>` : ""}<h4>${escapeHtml(title)}</h4>${info ? `<p>${escapeHtml(info)}</p>` : ""}${link}${mediaEmbedHtml(item)}${adminButtonsHtml(item._id)}</article>`;
         }).join("");
     }
@@ -483,7 +501,8 @@ function renderCmsItems() {
             const tag = isNe ? (item.tagNe || item.tagEn) : (item.tagEn || item.tagNe);
             const title = isNe ? item.titleNe : item.titleEn;
             const info = isNe ? (item.infoNe || item.infoEn) : (item.infoEn || item.infoNe);
-            const link = item.linkUrl ? `<a href="${escapeHtml(item.linkUrl)}" target="_blank" rel="noopener noreferrer" class="ext-link">${isNe ? "लिङ्क" : "Link"} <i class="fas fa-arrow-up-right-from-square"></i></a>` : "";
+            const linkUrl = safeUrl(item.linkUrl);
+            const link = linkUrl ? `<a href="${escapeHtml(linkUrl)}" target="_blank" rel="noopener noreferrer" class="ext-link">${isNe ? "लिङ्क" : "Link"} <i class="fas fa-arrow-up-right-from-square"></i></a>` : "";
             return `<article class="milestone-card"><div class="milestone-meta">${tag ? `<span class="tag">${escapeHtml(tag)}</span>` : "<span></span>"}${link}</div><h3>${escapeHtml(title)}</h3>${info ? `<p>${escapeHtml(info)}</p>` : ""}${mediaEmbedHtml(item)}${adminButtonsHtml(item._id)}</article>`;
         }).join("");
     }
@@ -495,9 +514,10 @@ function renderCmsItems() {
             const title = isNe ? item.titleNe : item.titleEn;
             const info = isNe ? (item.infoNe || item.infoEn) : (item.infoEn || item.infoNe);
             const hiddenClass = (activeGalleryFilter !== "all" && item.category !== activeGalleryFilter) ? "hidden" : "";
-            const media = item.mediaType === "video"
-                ? `<video src="${escapeHtml(item.mediaUrl)}" muted loop playsinline></video>`
-                : `<img src="${escapeHtml(item.mediaUrl || "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=80")}" alt="${escapeHtml(title)}">`;
+            const mediaUrl = safeUrl(item.mediaUrl);
+            const media = item.mediaType === "video" && mediaUrl
+                ? `<video src="${escapeHtml(mediaUrl)}" muted loop playsinline></video>`
+                : `<img src="${escapeHtml(mediaUrl || "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=80")}" alt="${escapeHtml(title)}">`;
             return `<figure class="gallery-item ${hiddenClass}" data-category="${escapeHtml(item.category)}" onclick="openLightbox(this)">${adminButtonsHtml(item._id)}${media}<figcaption class="gallery-caption">${tag ? `<span>${escapeHtml(tag)}</span>` : ""}<h4>${escapeHtml(title)}</h4>${info ? `<p>${escapeHtml(info)}</p>` : ""}</figcaption></figure>`;
         }).join("");
     }
@@ -541,8 +561,9 @@ function editItem(id) {
     document.getElementById("itemModalTitle").textContent = "Edit Item";
 
     const preview = document.getElementById("currentMediaPreview");
-    if (item.mediaUrl && item.mediaType !== "none") {
-        const tag = item.mediaType === "video" ? `<video src="${escapeHtml(item.mediaUrl)}" controls></video>` : `<img src="${escapeHtml(item.mediaUrl)}" alt="Current media">`;
+    const mediaUrl = safeUrl(item.mediaUrl);
+    if (mediaUrl && item.mediaType !== "none") {
+        const tag = item.mediaType === "video" ? `<video src="${escapeHtml(mediaUrl)}" controls></video>` : `<img src="${escapeHtml(mediaUrl)}" alt="Current media">`;
         preview.innerHTML = `${tag}<button type="button" class="btn btn-danger btn-sm" onclick="markRemoveMedia()"><i class="fas fa-times"></i> Remove Current Media</button>`;
         preview.hidden = false;
     } else {
@@ -567,7 +588,9 @@ async function deleteItem(id) {
 async function adminLogout() {
     try {
         await fetch(apiUrl("/api/auth/logout"), { method: "POST", credentials: "include" });
-    } catch {}
+    } catch (err) {
+        console.error("Logout request failed:", err.message);
+    }
     isAdmin = false;
     document.getElementById("adminBar").hidden = true;
     applyStaticOverridesAndAdminControls();
@@ -825,3 +848,4 @@ function initApp() {
 }
 
 document.addEventListener("DOMContentLoaded", initApp);
+```[cite: 1]
