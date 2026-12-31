@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
     <div class="reading-progress" id="readingProgress"></div>
@@ -374,6 +374,7 @@
                     </div>
                     <div class="section-admin-actions" data-admin-section="contact" hidden>
                         <button type="button" class="btn btn-outline btn-sm" onclick="toggleSectionEditor('contactEditorPanel')"><i class="fas fa-pen"></i> Edit Contact</button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="toggleSectionEditor('adminInquiriesPanel')"><i class="fas fa-inbox"></i> Messages</button>
                         <button type="button" class="btn btn-outline btn-sm" onclick="restoreAllHiddenStatic()"><i class="fas fa-rotate-left"></i> Restore Hidden</button>
                     </div>
                 </div>
@@ -411,6 +412,17 @@
                             <button type="submit" class="btn btn-crimson btn-sm"><i class="fas fa-save"></i> Save Contact</button>
                         </div>
                     </form>
+                </div>
+
+                <!-- Admin Visitor Messages Inbox -->
+                <div id="adminInquiriesPanel" class="inline-editor-panel" hidden>
+                    <div class="inline-editor-footer" style="margin-bottom:0.75rem;">
+                        <h4 style="margin-bottom:0;">Visitor Messages</h4>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="loadAdminInquiries()">
+                            <i class="fas fa-rotate"></i> Refresh
+                        </button>
+                    </div>
+                    <div id="adminInquiriesBox" class="dynamic-about-list" style="margin-top:0;"></div>
                 </div>
 
                 <div class="contact-layout">
@@ -501,7 +513,7 @@
                             <textarea id="senderMessage" rows="4" placeholder="Write your message..." data-i18n-placeholder="f_msg_p" required></textarea>
                         </div>
 
-                        <button type="submit" class="btn btn-crimson btn-full">
+                        <button type="submit" class="btn btn-crimson btn-full" id="inquirySubmitBtn">
                             <span data-i18n="f_submit">Send Message</span>
                             <i class="fas fa-paper-plane"></i>
                         </button>
@@ -623,6 +635,6 @@
     <script>
         window.API_BASE = "https://hemrajtimilsainabackend-1.onrender.com";
     </script>
-    <script src="script.js?v=5"></script>
+    <script src="script.js?v=6"></script>
 </body>
 </html>
