@@ -200,12 +200,12 @@ let isAdmin = false;
 let activeGalleryFilter = "all";
 
 function escapeHtml(str = "") {
-    return String(str)
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-        .replace(/"/g, """)
-        .replace(/'/g, "'");
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;"); // or "&#x27;" / "&apos;" (HTML5)
 }
 
 function setLanguage(lang) {
