@@ -1,5 +1,5 @@
 const FB_URL = "https://www.facebook.com/people/Ab-Initio-Institute-of-Law/61575636467426/";
-const API_BASE = (window.API_BASE || "https://hemrajtimilsainabackend.onrender.com").replace(/\/$/, "");
+const API_BASE = (window.API_BASE || "https://hemrajtimilsainabackend-1.onrender.com").replace(/\/$/, "");
 const apiUrl = (path) => `${API_BASE}${path}`;
 
 function escapeHtml(str = "") {
@@ -848,4 +848,3 @@ function initApp() {
 }
 
 document.addEventListener("DOMContentLoaded", initApp);
-```[cite: 1]
