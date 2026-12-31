@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Bilingual Translation (EN / Nepali), Collapsible Dashboard & Interactions
+   Bilingual Translation (EN / Nepali), Collapsible Dashboard,
+   Hidden Admin Auth (Render Env) & MongoDB/Cloudinary CRUD
    ========================================================================== */
 
 const FB_URL = "https://www.facebook.com/people/Ab-Initio-Institute-of-Law/61575636467426/";
@@ -18,18 +19,13 @@ const i18n = {
         hero_title: "Legal Clarity & Mentorship,<br><span>Hemraj Timalsaina</span>",
         hero_desc: `Founder of <a href="${FB_URL}" target="_blank" rel="noopener noreferrer" class="inline-link"><strong>Ab Initio Institute of Law</strong></a> and <strong>BA.LL.B.</strong> scholar at <strong>Gandaki University</strong>.`,
         hero_btn_about: "About & Education",
-        hero_btn_fb: "Ab Initio Institute of Law",
         hl_temp_lbl: "Temporary",
         hl_temp_val: "Pokhara, Kaski, Gandaki",
         hl_home_lbl: "Permanent",
         hl_home_val: "Panchadewal Binayak-1, Achham",
-        inst_card_title: "Ab Initio Institute of Law",
-        inst_card_sub: "Facebook Page • Open Link",
         about_num: "01 / Profile & Education",
         about_title: "Academic Path & Addresses",
         about_lead_title: "Legal Foundation & Roots",
-        about_p1: `<strong>Hemraj Timalsaina</strong> — Founder of <a href="${FB_URL}" target="_blank" rel="noopener noreferrer" class="inline-link"><strong>Ab Initio Institute of Law</strong></a>.`,
-        about_p2: "<strong>Temporary Address:</strong> Pokhara, Kaski, Gandaki Province. <strong>Permanent Address:</strong> Panchadewal Binayak Municipality - 1, Achham, Sudurpashchim Province.",
         fact_name_k: "Name",
         fact_name_v: "Hemraj Timalsaina",
         fact_founder_k: "Founder",
@@ -40,10 +36,6 @@ const i18n = {
         fact_plus2_v: "The Times International College, Dillibazar, Kathmandu",
         fact_see_k: "SEE",
         fact_see_v: "Shree Jalpeshwory Secondary School, Binayak, Achham",
-        fact_temp_k: "Temporary",
-        fact_temp_v: "Pokhara, Kaski, Gandaki Province",
-        fact_perm_k: "Permanent",
-        fact_perm_v: "Panchadewal Binayak - 1, Achham, Sudurpashchim",
         pillars_title: "Focus Areas",
         pillar_1: "Ab Initio Institute of Law Leadership",
         pillar_2: "Constitutional & Legal Concepts",
@@ -120,18 +112,13 @@ const i18n = {
         hero_title: "कानुनी स्पष्टता र मार्गदर्शन,<br><span>हेमराज तिमिल्सैना</span>",
         hero_desc: `<a href="${FB_URL}" target="_blank" rel="noopener noreferrer" class="inline-link"><strong>Ab Initio Institute of Law</strong></a> का संस्थापक तथा <strong>गण्डकी विश्वविद्यालय</strong>मा <strong>बी.ए.एल.एल.बी.</strong> अध्ययनरत।`,
         hero_btn_about: "परिचय र शिक्षा",
-        hero_btn_fb: "Ab Initio Institute of Law",
         hl_temp_lbl: "अस्थायी",
         hl_temp_val: "पोखरा, कास्की, गण्डकी",
         hl_home_lbl: "स्थायी",
         hl_home_val: "पञ्चदेवल विनायक-१, अछाम",
-        inst_card_title: "Ab Initio Institute of Law",
-        inst_card_sub: "फेसबुक पेज • लिङ्क खोल्नुहोस्",
         about_num: "०१ / परिचय र शिक्षा",
         about_title: "शैक्षिक यात्रा र ठेगानाहरू",
         about_lead_title: "कानुनी आधार र पृष्ठभूमि",
-        about_p1: `<strong>हेमराज तिमिल्सैना</strong> — <a href="${FB_URL}" target="_blank" rel="noopener noreferrer" class="inline-link"><strong>Ab Initio Institute of Law</strong></a> का संस्थापक तथा <strong>गण्डकी विश्वविद्यालय</strong>मा <strong>बी.ए.एल.एल.बी.</strong> अध्ययनरत। कानुनमा +२: <strong>द टाइम्स इन्टरनेसनल कलेज, डिल्लीबजार, काठमाडौँ</strong>; एस.ई.ई.: <strong>श्री जल्प्ेश्वरी माध्यमिक विद्यालय, विनायक, अछाम</strong>।`,
-        about_p2: "<strong>अस्थायी ठेगाना:</strong> पोखरा, कास्की, गण्डकी प्रदेश। <strong>स्थायी ठेगाना:</strong> पञ्चदेवल विनायक नगरपालिका - १, अछाम, सुदूरपश्चिम प्रदेश।",
         fact_name_k: "नाम",
         fact_name_v: "हेमराज तिमिल्सैना",
         fact_founder_k: "संस्थापक",
@@ -142,10 +129,6 @@ const i18n = {
         fact_plus2_v: "द टाइम्स इन्टरनेसनल कलेज, डिल्लीबजार, काठमाडौँ",
         fact_see_k: "एस.ई.ई.",
         fact_see_v: "श्री जल्प्ेश्वरी माध्यमिक विद्यालय, विनायक, अछाम",
-        fact_temp_k: "अस्थायी",
-        fact_temp_v: "पोखरा, कास्की, गण्डकी प्रदेश",
-        fact_perm_k: "स्थायी",
-        fact_perm_v: "पञ्चदेवल विनायक - १, अछाम, सुदूरपश्चिम",
         pillars_title: "मुख्य क्षेत्रहरू",
         pillar_1: "Ab Initio Institute of Law नेतृत्व",
         pillar_2: "संवैधानिक र कानुनी अवधारणा",
@@ -212,6 +195,18 @@ const i18n = {
 };
 
 let activeLang = localStorage.getItem("ab_initio_lang") || "en";
+let cmsItems = [];
+let isAdmin = false;
+let activeGalleryFilter = "all";
+
+function escapeHtml(str = "") {
+    return String(str)
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """)
+        .replace(/'/g, "'");
+}
 
 function setLanguage(lang) {
     activeLang = lang;
@@ -219,8 +214,8 @@ function setLanguage(lang) {
 
     document.documentElement.lang = lang;
     document.body.classList.toggle("lang-ne", lang === "ne");
-    document.getElementById("btnEn").classList.toggle("active", lang === "en");
-    document.getElementById("btnNe").classList.toggle("active", lang === "ne");
+    document.getElementById("btnEn")?.classList.toggle("active", lang === "en");
+    document.getElementById("btnNe")?.classList.toggle("active", lang === "ne");
 
     const dict = i18n[lang];
     document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -232,13 +227,16 @@ function setLanguage(lang) {
         const key = el.getAttribute("data-i18n-placeholder");
         if (dict[key]) el.setAttribute("placeholder", dict[key]);
     });
+
+    renderCmsItems();
 }
 
 function filterGallery(category, button) {
+    activeGalleryFilter = category;
     document.querySelectorAll(".filter-tab").forEach((tab) => tab.classList.remove("active"));
     if (button) button.classList.add("active");
 
-    document.querySelectorAll("#galleryGrid .gallery-item").forEach((item) => {
+    document.querySelectorAll("#galleryGrid .gallery-item, #galleryDynamic .gallery-item").forEach((item) => {
         const match = category === "all" || item.getAttribute("data-category") === category;
         item.classList.toggle("hidden", !match);
     });
@@ -246,10 +244,24 @@ function filterGallery(category, button) {
 
 function openLightbox(card) {
     const img = card.querySelector("img");
-    const title = card.querySelector("h4").textContent;
-    const desc = card.querySelector("p").textContent;
+    const video = card.querySelector("video");
+    const title = card.querySelector("h4")?.textContent || "";
+    const desc = card.querySelector("p")?.textContent || "";
 
-    document.getElementById("lightboxImg").src = img.src;
+    const lbImg = document.getElementById("lightboxImg");
+    const lbVid = document.getElementById("lightboxVideo");
+
+    if (video && video.src) {
+        lbImg.hidden = true;
+        lbVid.src = video.src;
+        lbVid.hidden = false;
+    } else if (img) {
+        lbVid.pause();
+        lbVid.hidden = true;
+        lbImg.src = img.src;
+        lbImg.hidden = false;
+    }
+
     document.getElementById("lightboxTitle").textContent = title;
     document.getElementById("lightboxDesc").textContent = desc;
     document.getElementById("lightbox").classList.add("open");
@@ -257,6 +269,8 @@ function openLightbox(card) {
 
 function closeLightbox(event) {
     if (!event || event.target.id === "lightbox" || event.target.classList.contains("lightbox-close")) {
+        const lbVid = document.getElementById("lightboxVideo");
+        if (lbVid) lbVid.pause();
         document.getElementById("lightbox").classList.remove("open");
     }
 }
@@ -276,8 +290,233 @@ function copyValue(sourceId, msgId) {
     });
 }
 
+function openModal(id) {
+    document.getElementById(id).hidden = false;
+}
+
+function closeModal(id) {
+    document.getElementById(id).hidden = true;
+}
+
+function closeModalOnBackdrop(event, id) {
+    if (event.target.id === id) closeModal(id);
+}
+
+async function checkAdminSession() {
+    try {
+        const res = await fetch("/api/auth/me", { credentials: "include" });
+        const data = await res.json();
+        isAdmin = Boolean(data.authenticated);
+        document.getElementById("adminBar").hidden = !isAdmin;
+        if (isAdmin && data.admin) {
+            document.getElementById("adminIdentity").textContent =
+                `Admin: ${data.admin.name || data.admin.id}`;
+        }
+        renderCmsItems();
+    } catch (err) {
+        console.error("Auth check failed:", err);
+    }
+}
+
+async function loadCmsItems() {
+    try {
+        const res = await fetch("/api/items", { credentials: "include" });
+        const data = await res.json();
+        cmsItems = Array.isArray(data.items) ? data.items : [];
+        renderCmsItems();
+    } catch (err) {
+        console.error("Failed to fetch items:", err);
+    }
+}
+
+function adminButtonsHtml(id) {
+    if (!isAdmin) return "";
+    return `
+        <div class="item-admin-actions" onclick="event.stopPropagation()">
+            <button type="button" class="btn btn-outline btn-sm" onclick="editItem('${id}')" title="Edit">
+                <i class="fas fa-pen"></i> Edit
+            </button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteItem('${id}')" title="Delete">
+                <i class="fas fa-trash"></i> Delete
+            </button>
+        </div>
+    `;
+}
+
+function mediaEmbedHtml(item) {
+    if (!item.mediaUrl || item.mediaType === "none") return "";
+    if (item.mediaType === "video") {
+        return `<div class="item-media-embed"><video src="${escapeHtml(item.mediaUrl)}" controls playsinline></video></div>`;
+    }
+    return `<div class="item-media-embed"><img src="${escapeHtml(item.mediaUrl)}" alt="${escapeHtml(item.titleEn)}"></div>`;
+}
+
+function renderCmsItems() {
+    const isNe = activeLang === "ne";
+
+    // ABOUT
+    const aboutBox = document.getElementById("aboutDynamic");
+    if (aboutBox) {
+        const items = cmsItems.filter((i) => i.section === "about");
+        aboutBox.innerHTML = items.map((item) => {
+            const tag = isNe ? (item.tagNe || item.tagEn) : (item.tagEn || item.tagNe);
+            const title = isNe ? item.titleNe : item.titleEn;
+            const info = isNe ? (item.infoNe || item.infoEn) : (item.infoEn || item.infoNe);
+            const link = item.linkUrl
+                ? `<a href="${escapeHtml(item.linkUrl)}" target="_blank" rel="noopener noreferrer" class="ext-link"><i class="fas fa-arrow-up-right-from-square"></i> ${isNe ? "लिङ्क खोल्नुहोस्" : "Open Link"}</a>`
+                : "";
+            return `
+                <article class="dynamic-about-item">
+                    ${tag ? `<span class="tag">${escapeHtml(tag)}</span>` : ""}
+                    <h4>${escapeHtml(title)}</h4>
+                    ${info ? `<p>${escapeHtml(info)}</p>` : ""}
+                    ${link}
+                    ${mediaEmbedHtml(item)}
+                    ${adminButtonsHtml(item._id)}
+                </article>
+            `;
+        }).join("");
+    }
+
+    // ACTIVITY
+    const actBox = document.getElementById("activityDynamic");
+    if (actBox) {
+        const items = cmsItems.filter((i) => i.section === "activity");
+        actBox.innerHTML = items.map((item) => {
+            const tag = isNe ? (item.tagNe || item.tagEn) : (item.tagEn || item.tagNe);
+            const title = isNe ? item.titleNe : item.titleEn;
+            const info = isNe ? (item.infoNe || item.infoEn) : (item.infoEn || item.infoNe);
+            const link = item.linkUrl
+                ? `<a href="${escapeHtml(item.linkUrl)}" target="_blank" rel="noopener noreferrer" class="ext-link">${isNe ? "लिङ्क" : "Link"} <i class="fas fa-arrow-up-right-from-square"></i></a>`
+                : "";
+            return `
+                <article class="milestone-card">
+                    <div class="milestone-meta">
+                        ${tag ? `<span class="tag">${escapeHtml(tag)}</span>` : `<span></span>`}
+                        ${link}
+                    </div>
+                    <h3>${escapeHtml(title)}</h3>
+                    ${info ? `<p>${escapeHtml(info)}</p>` : ""}
+                    ${mediaEmbedHtml(item)}
+                    ${adminButtonsHtml(item._id)}
+                </article>
+            `;
+        }).join("");
+    }
+
+    // GALLERY
+    const galBox = document.getElementById("galleryDynamic");
+    if (galBox) {
+        const items = cmsItems.filter((i) => i.section === "gallery");
+        galBox.innerHTML = items.map((item) => {
+            const tag = isNe ? (item.tagNe || item.tagEn) : (item.tagEn || item.tagNe);
+            const title = isNe ? item.titleNe : item.titleEn;
+            const info = isNe ? (item.infoNe || item.infoEn) : (item.infoEn || item.infoNe);
+            const hiddenClass = (activeGalleryFilter !== "all" && item.category !== activeGalleryFilter) ? "hidden" : "";
+            const media = item.mediaType === "video"
+                ? `<video src="${escapeHtml(item.mediaUrl)}" muted loop playsinline></video>`
+                : `<img src="${escapeHtml(item.mediaUrl || "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=80")}" alt="${escapeHtml(title)}">`;
+
+            return `
+                <figure class="gallery-item ${hiddenClass}" data-category="${escapeHtml(item.category)}" onclick="openLightbox(this)">
+                    ${adminButtonsHtml(item._id)}
+                    ${media}
+                    <figcaption class="gallery-caption">
+                        ${tag ? `<span>${escapeHtml(tag)}</span>` : ""}
+                        <h4>${escapeHtml(title)}</h4>
+                        ${info ? `<p>${escapeHtml(info)}</p>` : ""}
+                    </figcaption>
+                </figure>
+            `;
+        }).join("");
+    }
+}
+
+function openItemModal(defaultSection = "about") {
+    document.getElementById("itemForm").reset();
+    document.getElementById("itemId").value = "";
+    document.getElementById("removeMediaFlag").value = "false";
+    document.getElementById("itemSection").value = defaultSection;
+    document.getElementById("itemModalTitle").textContent = "Add New Item";
+    document.getElementById("currentMediaPreview").hidden = true;
+    document.getElementById("currentMediaPreview").innerHTML = "";
+    document.getElementById("itemFormError").hidden = true;
+    openModal("itemModal");
+}
+
+function editItem(id) {
+    const item = cmsItems.find((i) => i._id === id);
+    if (!item) return;
+
+    document.getElementById("itemId").value = item._id;
+    document.getElementById("removeMediaFlag").value = "false";
+    document.getElementById("itemSection").value = item.section || "about";
+    document.getElementById("itemCategory").value = item.category || "general";
+    document.getElementById("itemOrder").value = item.order ?? 0;
+    document.getElementById("itemTitleEn").value = item.titleEn || "";
+    document.getElementById("itemTitleNe").value = item.titleNe || "";
+    document.getElementById("itemTagEn").value = item.tagEn || "";
+    document.getElementById("itemTagNe").value = item.tagNe || "";
+    document.getElementById("itemInfoEn").value = item.infoEn || "";
+    document.getElementById("itemInfoNe").value = item.infoNe || "";
+    document.getElementById("itemLinkUrl").value = item.linkUrl || "";
+    document.getElementById("itemMedia").value = "";
+    document.getElementById("itemFormError").hidden = true;
+    document.getElementById("itemModalTitle").textContent = "Edit Item";
+
+    const preview = document.getElementById("currentMediaPreview");
+    if (item.mediaUrl && item.mediaType !== "none") {
+        const tag = item.mediaType === "video"
+            ? `<video src="${escapeHtml(item.mediaUrl)}" controls></video>`
+            : `<img src="${escapeHtml(item.mediaUrl)}" alt="Current media">`;
+        preview.innerHTML = `
+            ${tag}
+            <button type="button" class="btn btn-danger btn-sm" onclick="markRemoveMedia()">
+                <i class="fas fa-times"></i> Remove Current Media
+            </button>
+        `;
+        preview.hidden = false;
+    } else {
+        preview.innerHTML = "";
+        preview.hidden = true;
+    }
+
+    openModal("itemModal");
+}
+
+function markRemoveMedia() {
+    document.getElementById("removeMediaFlag").value = "true";
+    const preview = document.getElementById("currentMediaPreview");
+    preview.innerHTML = `<span style="color:#991B1B;font-size:0.84rem;font-weight:600;">Current media will be removed on save.</span>`;
+}
+
+async function deleteItem(id) {
+    if (!confirm("Delete this item permanently from MongoDB and Cloudinary?")) return;
+    try {
+        const res = await fetch(`/api/items/${id}`, {
+            method: "DELETE",
+            credentials: "include",
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Delete failed.");
+        cmsItems = cmsItems.filter((i) => i._id !== id);
+        renderCmsItems();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+async function adminLogout() {
+    await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
+    isAdmin = false;
+    document.getElementById("adminBar").hidden = true;
+    renderCmsItems();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     setLanguage(activeLang);
+    checkAdminSession();
+    loadCmsItems();
 
     const dashboardToggle = document.getElementById("dashboardToggle");
     const dashboardDrawer = document.getElementById("dashboardDrawer");
@@ -358,10 +597,117 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Hidden trigger #1: URL hash #admin or ?admin=1
+    if (window.location.hash === "#admin" || new URLSearchParams(window.location.search).get("admin") === "1") {
+        openModal("loginModal");
+    }
+
+    // Hidden trigger #2: Keyboard shortcut Ctrl + Shift + A
     document.addEventListener("keydown", (e) => {
+        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
+            e.preventDefault();
+            if (!isAdmin) openModal("loginModal");
+        }
         if (e.key === "Escape") {
             closeDashboard();
-            document.getElementById("lightbox")?.classList.remove("open");
+            closeLightbox();
+            closeModal("loginModal");
+            closeModal("itemModal");
+        }
+    });
+
+    // Hidden trigger #3: Triple-click footer copyright
+    let clickCount = 0;
+    let clickTimer = null;
+    document.getElementById("adminFooterTrigger")?.addEventListener("click", () => {
+        clickCount++;
+        clearTimeout(clickTimer);
+        clickTimer = setTimeout(() => { clickCount = 0; }, 700);
+        if (clickCount >= 3) {
+            clickCount = 0;
+            if (!isAdmin) openModal("loginModal");
+        }
+    });
+
+    // Login Submit
+    document.getElementById("loginForm")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById("loginError");
+        const btn = document.getElementById("loginSubmitBtn");
+        errBox.hidden = true;
+        btn.disabled = true;
+
+        try {
+            const res = await fetch("/api/auth/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "include",
+                body: JSON.stringify({
+                    adminId: document.getElementById("loginAdminId").value.trim(),
+                    password: document.getElementById("loginPassword").value,
+                }),
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || "Invalid credentials.");
+
+            isAdmin = true;
+            document.getElementById("loginForm").reset();
+            closeModal("loginModal");
+            document.getElementById("adminBar").hidden = false;
+            document.getElementById("adminIdentity").textContent =
+                `Admin: ${data.admin?.name || data.admin?.id || "Admin"}`;
+            renderCmsItems();
+        } catch (err) {
+            errBox.textContent = err.message;
+            errBox.hidden = false;
+        } finally {
+            btn.disabled = false;
+        }
+    });
+
+    // Create / Update Submit
+    document.getElementById("itemForm")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById("itemFormError");
+        const saveBtn = document.getElementById("itemSaveBtn");
+        errBox.hidden = true;
+        saveBtn.disabled = true;
+        saveBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Saving...`;
+
+        const id = document.getElementById("itemId").value;
+        const formData = new FormData();
+        formData.append("section", document.getElementById("itemSection").value);
+        formData.append("category", document.getElementById("itemCategory").value);
+        formData.append("order", document.getElementById("itemOrder").value || "0");
+        formData.append("titleEn", document.getElementById("itemTitleEn").value.trim());
+        formData.append("titleNe", document.getElementById("itemTitleNe").value.trim());
+        formData.append("tagEn", document.getElementById("itemTagEn").value.trim());
+        formData.append("tagNe", document.getElementById("itemTagNe").value.trim());
+        formData.append("infoEn", document.getElementById("itemInfoEn").value.trim());
+        formData.append("infoNe", document.getElementById("itemInfoNe").value.trim());
+        formData.append("linkUrl", document.getElementById("itemLinkUrl").value.trim());
+        formData.append("removeMedia", document.getElementById("removeMediaFlag").value);
+
+        const mediaFile = document.getElementById("itemMedia").files[0];
+        if (mediaFile) formData.append("media", mediaFile);
+
+        try {
+            const res = await fetch(id ? `/api/items/${id}` : "/api/items", {
+                method: id ? "PUT" : "POST",
+                credentials: "include",
+                body: formData,
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || "Save failed.");
+
+            await loadCmsItems();
+            closeModal("itemModal");
+        } catch (err) {
+            errBox.textContent = err.message;
+            errBox.hidden = false;
+        } finally {
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = `<i class="fas fa-save"></i> Save Changes`;
         }
     });
 });
