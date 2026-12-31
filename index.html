@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
     <div class="reading-progress" id="readingProgress"></div>
@@ -47,6 +47,16 @@
             </a>
 
             <div class="nav-actions">
+                <div id="adminTopSession" class="admin-top-session" hidden>
+                    <span class="admin-user-badge">
+                        <i class="fas fa-shield-halved"></i>
+                        <span id="adminIdentity">Admin</span>
+                    </span>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="adminLogout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+
                 <div class="lang-switch" role="group" aria-label="Language toggle">
                     <button type="button" class="lang-btn active" id="btnEn" onclick="setLanguage('en')">EN</button>
                     <button type="button" class="lang-btn" id="btnNe" onclick="setLanguage('ne')">नेपाली</button>
@@ -91,11 +101,11 @@
                     </div>
 
                     <div class="hero-highlights">
-                        <div class="highlight-item">
+                        <div class="highlight-item" data-static-key="hl_temp">
                             <span class="hl-label" data-i18n="hl_temp_lbl">Temporary</span>
                             <strong data-i18n="hl_temp_val">Pokhara, Kaski, Gandaki</strong>
                         </div>
-                        <div class="highlight-item">
+                        <div class="highlight-item" data-static-key="hl_home">
                             <span class="hl-label" data-i18n="hl_home_lbl">Permanent</span>
                             <strong data-i18n="hl_home_val">Panchadewal Binayak-1, Achham</strong>
                         </div>
@@ -103,7 +113,7 @@
                 </div>
 
                 <div class="hero-visual">
-                    <div class="hero-frame">
+                    <div class="hero-frame" data-static-key="hero_img">
                         <img id="heroAvatarImg" src="dp.jpeg" alt="Hemraj Timalsaina" onerror="this.src='https://ui-avatars.com/api/?name=Hemraj+Timalsaina&background=6E1E26&color=FAF7F2&size=500'">
                     </div>
                 </div>
@@ -113,9 +123,45 @@
         <!-- ABOUT SECTION -->
         <section id="about" class="section">
             <div class="container">
-                <div class="section-head">
-                    <span class="section-num" data-i18n="about_num">01 / Profile & Education</span>
-                    <h2 class="section-title" data-i18n="about_title">Academic Path & Addresses</h2>
+                <div class="section-toolbar">
+                    <div class="section-head">
+                        <span class="section-num" data-i18n="about_num">01 / Profile & Education</span>
+                        <h2 class="section-title" data-i18n="about_title">Academic Path & Addresses</h2>
+                    </div>
+                    <div class="section-admin-actions" data-admin-section="about" hidden>
+                        <button type="button" class="btn btn-crimson btn-sm" onclick="openItemModal('about')"><i class="fas fa-plus"></i> Add About</button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="toggleSectionEditor('aboutEditorPanel')"><i class="fas fa-pen"></i> Edit About Info</button>
+                    </div>
+                </div>
+
+                <div id="aboutEditorPanel" class="inline-editor-panel" hidden>
+                    <h4>Edit About Titles & Profile Facts</h4>
+                    <form id="aboutConfigForm" class="inline-editor-form">
+                        <div class="form-row-2">
+                            <div class="form-group"><label>Section Title (EN)</label><input type="text" id="cfgAboutTitleEn"></div>
+                            <div class="form-group"><label>Section Title (नेपाली)</label><input type="text" id="cfgAboutTitleNe"></div>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="form-group"><label>Lead Title (EN)</label><input type="text" id="cfgAboutLeadEn"></div>
+                            <div class="form-group"><label>Lead Title (नेपाली)</label><input type="text" id="cfgAboutLeadNe"></div>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="form-group"><label>BA.LL.B. (EN)</label><input type="text" id="cfgBallbEn"></div>
+                            <div class="form-group"><label>BA.LL.B. (नेपाली)</label><input type="text" id="cfgBallbNe"></div>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="form-group"><label>+2 in Law (EN)</label><input type="text" id="cfgFactPlus2En"></div>
+                            <div class="form-group"><label>+2 in Law (नेपाली)</label><input type="text" id="cfgFactPlus2Ne"></div>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="form-group"><label>SEE (EN)</label><input type="text" id="cfgSeeEn"></div>
+                            <div class="form-group"><label>SEE (नेपाली)</label><input type="text" id="cfgSeeNe"></div>
+                        </div>
+                        <div class="inline-editor-footer">
+                            <span id="aboutConfigStatus" class="form-note"></span>
+                            <button type="submit" class="btn btn-crimson btn-sm"><i class="fas fa-save"></i> Save About</button>
+                        </div>
+                    </form>
                 </div>
 
                 <div class="dossier-grid">
@@ -123,23 +169,23 @@
                         <h3 data-i18n="about_lead_title">Legal Foundation & Roots</h3>
 
                         <div class="facts-table">
-                            <div class="fact-row">
+                            <div class="fact-row" data-static-key="fact_name">
                                 <span data-i18n="fact_name_k">Name</span>
                                 <strong data-i18n="fact_name_v">Hemraj Timalsaina</strong>
                             </div>
-                            <div class="fact-row">
+                            <div class="fact-row" data-static-key="fact_founder">
                                 <span data-i18n="fact_founder_k">Founder</span>
                                 <strong><a href="https://www.facebook.com/people/Ab-Initio-Institute-of-Law/61575636467426/" target="_blank" rel="noopener noreferrer" data-contact-link="institute" data-i18n="fact_founder_v">Ab Initio Institute of Law</a></strong>
                             </div>
-                            <div class="fact-row">
+                            <div class="fact-row" data-static-key="fact_ballb">
                                 <span data-i18n="fact_ballb_k">BA.LL.B.</span>
                                 <strong data-i18n="fact_ballb_v">Gandaki University</strong>
                             </div>
-                            <div class="fact-row">
+                            <div class="fact-row" data-static-key="fact_plus2">
                                 <span data-i18n="fact_plus2_k">+2 in Law</span>
                                 <strong data-i18n="fact_plus2_v">The Times International College, Dillibazar, Kathmandu</strong>
                             </div>
-                            <div class="fact-row">
+                            <div class="fact-row" data-static-key="fact_see">
                                 <span data-i18n="fact_see_k">SEE</span>
                                 <strong data-i18n="fact_see_v">Shree Jalpeshwory Secondary School, Binayak, Achham</strong>
                             </div>
@@ -154,11 +200,11 @@
                             <h3 data-i18n="pillars_title">Focus Areas</h3>
                         </div>
                         <ul class="pillar-list">
-                            <li><span>I</span><p data-i18n="pillar_1">Ab Initio Institute of Law Leadership</p></li>
-                            <li><span>II</span><p data-i18n="pillar_2">Constitutional & Legal Concepts</p></li>
-                            <li><span>III</span><p data-i18n="pillar_3">Case Analysis & Legal Reasoning</p></li>
-                            <li><span>IV</span><p data-i18n="pillar_4">Law Aspirant Mentorship</p></li>
-                            <li><span>V</span><p data-i18n="pillar_5">Civic & Local Governance</p></li>
+                            <li data-static-key="pillar_1"><span>I</span><p data-i18n="pillar_1">Ab Initio Institute of Law Leadership</p></li>
+                            <li data-static-key="pillar_2"><span>II</span><p data-i18n="pillar_2">Constitutional & Legal Concepts</p></li>
+                            <li data-static-key="pillar_3"><span>III</span><p data-i18n="pillar_3">Case Analysis & Legal Reasoning</p></li>
+                            <li data-static-key="pillar_4"><span>IV</span><p data-i18n="pillar_4">Law Aspirant Mentorship</p></li>
+                            <li data-static-key="pillar_5"><span>V</span><p data-i18n="pillar_5">Civic & Local Governance</p></li>
                         </ul>
                     </aside>
                 </div>
@@ -168,9 +214,29 @@
         <!-- ACTIVITY SECTION -->
         <section id="activity" class="section section-tinted">
             <div class="container">
-                <div class="section-head">
-                    <span class="section-num" data-i18n="act_num">02 / Initiatives & Journey</span>
-                    <h2 class="section-title" data-i18n="act_title">Activities & Milestones</h2>
+                <div class="section-toolbar">
+                    <div class="section-head">
+                        <span class="section-num" data-i18n="act_num">02 / Initiatives & Journey</span>
+                        <h2 class="section-title" data-i18n="act_title">Activities & Milestones</h2>
+                    </div>
+                    <div class="section-admin-actions" data-admin-section="activity" hidden>
+                        <button type="button" class="btn btn-crimson btn-sm" onclick="openItemModal('activity')"><i class="fas fa-plus"></i> Add Activity</button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="toggleSectionEditor('activityEditorPanel')"><i class="fas fa-pen"></i> Edit Activity Title</button>
+                    </div>
+                </div>
+
+                <div id="activityEditorPanel" class="inline-editor-panel" hidden>
+                    <h4>Edit Activity Section Title</h4>
+                    <form id="activityConfigForm" class="inline-editor-form">
+                        <div class="form-row-2">
+                            <div class="form-group"><label>Section Title (EN)</label><input type="text" id="cfgActTitleEn"></div>
+                            <div class="form-group"><label>Section Title (नेपाली)</label><input type="text" id="cfgActTitleNe"></div>
+                        </div>
+                        <div class="inline-editor-footer">
+                            <span id="activityConfigStatus" class="form-note"></span>
+                            <button type="submit" class="btn btn-crimson btn-sm"><i class="fas fa-save"></i> Save Activity</button>
+                        </div>
+                    </form>
                 </div>
 
                 <div class="timeline-cards" id="activityStaticGrid">
@@ -218,12 +284,33 @@
                         <h2 class="section-title" data-i18n="gal_title">Gallery & Moments</h2>
                     </div>
 
-                    <div class="filter-tabs" role="tablist">
-                        <button type="button" class="filter-tab active" onclick="filterGallery('all', this)" data-i18n="f_all">All</button>
-                        <button type="button" class="filter-tab" onclick="filterGallery('institute', this)" data-i18n="f_inst">Institute</button>
-                        <button type="button" class="filter-tab" onclick="filterGallery('teaching', this)" data-i18n="f_teach">Teaching</button>
-                        <button type="button" class="filter-tab" onclick="filterGallery('portrait', this)" data-i18n="f_port">Portrait</button>
+                    <div class="gallery-controls-right">
+                        <div class="section-admin-actions" data-admin-section="gallery" hidden>
+                            <button type="button" class="btn btn-crimson btn-sm" onclick="openItemModal('gallery')"><i class="fas fa-plus"></i> Add Gallery</button>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="toggleSectionEditor('galleryEditorPanel')"><i class="fas fa-pen"></i> Edit Gallery Title</button>
+                        </div>
+
+                        <div class="filter-tabs" role="tablist">
+                            <button type="button" class="filter-tab active" onclick="filterGallery('all', this)" data-i18n="f_all">All</button>
+                            <button type="button" class="filter-tab" onclick="filterGallery('institute', this)" data-i18n="f_inst">Institute</button>
+                            <button type="button" class="filter-tab" onclick="filterGallery('teaching', this)" data-i18n="f_teach">Teaching</button>
+                            <button type="button" class="filter-tab" onclick="filterGallery('portrait', this)" data-i18n="f_port">Portrait</button>
+                        </div>
                     </div>
+                </div>
+
+                <div id="galleryEditorPanel" class="inline-editor-panel" hidden>
+                    <h4>Edit Gallery Section Title</h4>
+                    <form id="galleryConfigForm" class="inline-editor-form">
+                        <div class="form-row-2">
+                            <div class="form-group"><label>Section Title (EN)</label><input type="text" id="cfgGalTitleEn"></div>
+                            <div class="form-group"><label>Section Title (नेपाली)</label><input type="text" id="cfgGalTitleNe"></div>
+                        </div>
+                        <div class="inline-editor-footer">
+                            <span id="galleryConfigStatus" class="form-note"></span>
+                            <button type="submit" class="btn btn-crimson btn-sm"><i class="fas fa-save"></i> Save Gallery</button>
+                        </div>
+                    </form>
                 </div>
 
                 <div class="gallery-grid" id="galleryGrid">
@@ -280,9 +367,50 @@
         <!-- CONTACT SECTION -->
         <section id="contact" class="section section-tinted">
             <div class="container">
-                <div class="section-head">
-                    <span class="section-num" data-i18n="con_num">04 / Contact</span>
-                    <h2 class="section-title" data-i18n="con_title">Connect & Inquire</h2>
+                <div class="section-toolbar">
+                    <div class="section-head">
+                        <span class="section-num" data-i18n="con_num">04 / Contact</span>
+                        <h2 class="section-title" data-i18n="con_title">Connect & Inquire</h2>
+                    </div>
+                    <div class="section-admin-actions" data-admin-section="contact" hidden>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="toggleSectionEditor('contactEditorPanel')"><i class="fas fa-pen"></i> Edit Contact</button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="restoreAllHiddenStatic()"><i class="fas fa-rotate-left"></i> Restore Hidden</button>
+                    </div>
+                </div>
+
+                <div id="contactEditorPanel" class="inline-editor-panel" hidden>
+                    <h4>Edit Contact, Social Links & Section Title</h4>
+                    <form id="contactConfigForm" class="inline-editor-form">
+                        <div class="form-row-2">
+                            <div class="form-group"><label>Section Title (EN)</label><input type="text" id="cfgConTitleEn"></div>
+                            <div class="form-group"><label>Section Title (नेपाली)</label><input type="text" id="cfgConTitleNe"></div>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="form-group"><label>Email</label><input type="email" id="cfgEmail"></div>
+                            <div class="form-group"><label>Phone</label><input type="text" id="cfgPhone"></div>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="form-group"><label>Temp Address (EN)</label><input type="text" id="cfgTempEn"></div>
+                            <div class="form-group"><label>Temp Address (नेपाली)</label><input type="text" id="cfgTempNe"></div>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="form-group"><label>Permanent Address (EN)</label><input type="text" id="cfgPermEn"></div>
+                            <div class="form-group"><label>Permanent Address (नेपाली)</label><input type="text" id="cfgPermNe"></div>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="form-group"><label>+2 College (EN)</label><input type="text" id="cfgPlus2En"></div>
+                            <div class="form-group"><label>+2 College (नेपाली)</label><input type="text" id="cfgPlus2Ne"></div>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="form-group"><label>Facebook URL</label><input type="url" id="cfgFacebook"></div>
+                            <div class="form-group"><label>TikTok URL</label><input type="url" id="cfgTiktok"></div>
+                        </div>
+                        <div class="form-group"><label>Institute URL</label><input type="url" id="cfgInstituteUrl"></div>
+                        <div class="inline-editor-footer">
+                            <span id="contactConfigStatus" class="form-note"></span>
+                            <button type="submit" class="btn btn-crimson btn-sm"><i class="fas fa-save"></i> Save Contact</button>
+                        </div>
+                    </form>
                 </div>
 
                 <div class="contact-layout">
@@ -291,7 +419,7 @@
                         <p class="contact-lead" data-i18n="con_box_desc">Ab Initio Institute of Law, BA.LL.B. & inquiries.</p>
 
                         <div class="contact-list">
-                            <div class="contact-entry">
+                            <div class="contact-entry" data-static-key="c_temp">
                                 <i class="fas fa-map-marker-alt"></i>
                                 <div>
                                     <span data-i18n="con_temp_lbl">Temporary Address</span>
@@ -299,7 +427,7 @@
                                 </div>
                             </div>
 
-                            <div class="contact-entry">
+                            <div class="contact-entry" data-static-key="c_perm">
                                 <i class="fas fa-home"></i>
                                 <div>
                                     <span data-i18n="con_perm_lbl">Permanent Address</span>
@@ -307,7 +435,7 @@
                                 </div>
                             </div>
 
-                            <div class="contact-entry">
+                            <div class="contact-entry" data-static-key="c_plus2">
                                 <i class="fas fa-school"></i>
                                 <div>
                                     <span data-i18n="con_plus2_lbl">+2 College</span>
@@ -315,7 +443,7 @@
                                 </div>
                             </div>
 
-                            <div class="contact-entry">
+                            <div class="contact-entry" data-static-key="c_phone">
                                 <i class="fas fa-phone-alt"></i>
                                 <div>
                                     <span data-i18n="con_phone_lbl">Phone</span>
@@ -327,7 +455,7 @@
                                 </div>
                             </div>
 
-                            <div class="contact-entry">
+                            <div class="contact-entry" data-static-key="c_email">
                                 <i class="far fa-envelope"></i>
                                 <div>
                                     <span data-i18n="con_email_lbl">Email</span>
@@ -339,7 +467,7 @@
                                 </div>
                             </div>
 
-                            <div class="social-icons-row">
+                            <div class="social-icons-row" data-static-key="c_social">
                                 <a href="https://www.facebook.com/profile.php?id=61552085494224" target="_blank" rel="noopener noreferrer" class="social-icon fb" aria-label="Facebook" title="Facebook" data-contact-link="facebook">
                                     <i class="fab fa-facebook-f"></i>
                                 </a>
@@ -380,94 +508,6 @@
                         <div id="formNote" class="form-note"></div>
                     </form>
                 </div>
-
-                <!-- ADMIN-ONLY GLOBAL EDITOR BELOW INFORMATION & CONTACT -->
-                <div id="siteEditorPanel" class="site-editor-panel" hidden>
-                    <div class="site-editor-head">
-                        <div>
-                            <span class="section-num">Admin Controls</span>
-                            <h3>Edit All Titles, Information, Data & Contact</h3>
-                        </div>
-                        <button type="button" class="btn btn-outline btn-sm" onclick="restoreAllHiddenStatic()">
-                            <i class="fas fa-rotate-left"></i> Restore Hidden Built-in Items
-                        </button>
-                    </div>
-
-                    <form id="siteConfigForm" class="site-editor-grid">
-                        <div class="editor-box">
-                            <h4>Contact & Social Links</h4>
-                            <div class="form-row-2">
-                                <div class="form-group"><label>Email</label><input type="email" id="cfgEmail"></div>
-                                <div class="form-group"><label>Phone</label><input type="text" id="cfgPhone"></div>
-                            </div>
-                            <div class="form-row-2">
-                                <div class="form-group"><label>Temp Address (EN)</label><input type="text" id="cfgTempEn"></div>
-                                <div class="form-group"><label>Temp Address (नेपाली)</label><input type="text" id="cfgTempNe"></div>
-                            </div>
-                            <div class="form-row-2">
-                                <div class="form-group"><label>Permanent Address (EN)</label><input type="text" id="cfgPermEn"></div>
-                                <div class="form-group"><label>Permanent Address (नेपाली)</label><input type="text" id="cfgPermNe"></div>
-                            </div>
-                            <div class="form-row-2">
-                                <div class="form-group"><label>+2 College (EN)</label><input type="text" id="cfgPlus2En"></div>
-                                <div class="form-group"><label>+2 College (नेपाली)</label><input type="text" id="cfgPlus2Ne"></div>
-                            </div>
-                            <div class="form-row-2">
-                                <div class="form-group"><label>Facebook URL</label><input type="url" id="cfgFacebook"></div>
-                                <div class="form-group"><label>TikTok URL</label><input type="url" id="cfgTiktok"></div>
-                            </div>
-                            <div class="form-group"><label>Institute URL</label><input type="url" id="cfgInstituteUrl"></div>
-                        </div>
-
-                        <div class="editor-box">
-                            <h4>Section Titles & Hero Information</h4>
-                            <div class="form-row-2">
-                                <div class="form-group"><label>Brand Name (EN)</label><input type="text" id="cfgBrandEn"></div>
-                                <div class="form-group"><label>Brand Name (नेपाली)</label><input type="text" id="cfgBrandNe"></div>
-                            </div>
-                            <div class="form-row-2">
-                                <div class="form-group"><label>About Title (EN)</label><input type="text" id="cfgAboutTitleEn"></div>
-                                <div class="form-group"><label>About Title (नेपाली)</label><input type="text" id="cfgAboutTitleNe"></div>
-                            </div>
-                            <div class="form-row-2">
-                                <div class="form-group"><label>Activity Title (EN)</label><input type="text" id="cfgActTitleEn"></div>
-                                <div class="form-group"><label>Activity Title (नेपाली)</label><input type="text" id="cfgActTitleNe"></div>
-                            </div>
-                            <div class="form-row-2">
-                                <div class="form-group"><label>Gallery Title (EN)</label><input type="text" id="cfgGalTitleEn"></div>
-                                <div class="form-group"><label>Gallery Title (नेपाली)</label><input type="text" id="cfgGalTitleNe"></div>
-                            </div>
-                            <div class="form-row-2">
-                                <div class="form-group"><label>Contact Title (EN)</label><input type="text" id="cfgConTitleEn"></div>
-                                <div class="form-group"><label>Contact Title (नेपाली)</label><input type="text" id="cfgConTitleNe"></div>
-                            </div>
-                            <div class="form-row-2">
-                                <div class="form-group"><label>Hero Kicker (EN)</label><input type="text" id="cfgKickerEn"></div>
-                                <div class="form-group"><label>Hero Kicker (नेपाली)</label><input type="text" id="cfgKickerNe"></div>
-                            </div>
-                        </div>
-
-                        <div class="editor-box editor-box-full">
-                            <h4>Profile & Education Facts (EN / नेपाली)</h4>
-                            <div class="form-row-2">
-                                <div class="form-group"><label>BA.LL.B. (EN)</label><input type="text" id="cfgBallbEn"></div>
-                                <div class="form-group"><label>BA.LL.B. (नेपाली)</label><input type="text" id="cfgBallbNe"></div>
-                            </div>
-                            <div class="form-row-2">
-                                <div class="form-group"><label>+2 in Law (EN)</label><input type="text" id="cfgFactPlus2En"></div>
-                                <div class="form-group"><label>+2 in Law (नेपाली)</label><input type="text" id="cfgFactPlus2Ne"></div>
-                            </div>
-                            <div class="form-row-2">
-                                <div class="form-group"><label>SEE (EN)</label><input type="text" id="cfgSeeEn"></div>
-                                <div class="form-group"><label>SEE (नेपाली)</label><input type="text" id="cfgSeeNe"></div>
-                            </div>
-                            <div id="siteConfigStatus" class="form-note"></div>
-                            <button type="submit" class="btn btn-crimson" id="saveSiteConfigBtn">
-                                <i class="fas fa-save"></i> Save All Titles, Data & Contact
-                            </button>
-                        </div>
-                    </form>
-                </div>
             </div>
         </section>
     </main>
@@ -478,21 +518,6 @@
             <p data-i18n="foot_right">Pokhara, Kaski (Gandaki) • Panchadewal Binayak-1, Achham</p>
         </div>
     </footer>
-
-    <!-- Floating Admin Toolbar -->
-    <div id="adminBar" class="admin-bar" hidden>
-        <div class="admin-bar-info">
-            <i class="fas fa-shield-halved"></i>
-            <span id="adminIdentity">Admin Mode</span>
-        </div>
-        <div class="admin-bar-actions">
-            <button type="button" class="btn btn-crimson btn-sm" onclick="openItemModal('about')"><i class="fas fa-plus"></i> Add About</button>
-            <button type="button" class="btn btn-crimson btn-sm" onclick="openItemModal('activity')"><i class="fas fa-plus"></i> Add Activity</button>
-            <button type="button" class="btn btn-crimson btn-sm" onclick="openItemModal('gallery')"><i class="fas fa-plus"></i> Add Gallery</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="scrollToSiteEditor()"><i class="fas fa-sliders"></i> Edit All & Contact</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="adminLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
-        </div>
-    </div>
 
     <!-- Admin Login Modal -->
     <div class="modal-backdrop" id="loginModal" hidden onclick="closeModalOnBackdrop(event, 'loginModal')">
@@ -547,16 +572,16 @@
                 </div>
 
                 <div class="form-row-2">
-                    <div class="form-group"><label for="itemTitleEn">Title (English) *</label><input type="text" id="itemTitleEn" required></div>
-                    <div class="form-group"><label for="itemTitleNe">Title (नेपाली) *</label><input type="text" id="itemTitleNe" required></div>
+                    <div class="form-group"><label for="itemTitleEn">Title / Value (English) *</label><input type="text" id="itemTitleEn" required></div>
+                    <div class="form-group"><label for="itemTitleNe">Title / Value (नेपाली) *</label><input type="text" id="itemTitleNe" required></div>
                 </div>
 
-                <div class="form-row-2">
-                    <div class="form-group"><label for="itemTagEn">Tag / Badge (English)</label><input type="text" id="itemTagEn"></div>
-                    <div class="form-group"><label for="itemTagNe">Tag / Badge (नेपाली)</label><input type="text" id="itemTagNe"></div>
+                <div class="form-row-2" id="itemTagRow">
+                    <div class="form-group"><label for="itemTagEn">Tag / Label (English)</label><input type="text" id="itemTagEn"></div>
+                    <div class="form-group"><label for="itemTagNe">Tag / Label (नेपाली)</label><input type="text" id="itemTagNe"></div>
                 </div>
 
-                <div class="form-row-2">
+                <div class="form-row-2" id="itemInfoRow">
                     <div class="form-group"><label for="itemInfoEn">Description / Info (English)</label><textarea id="itemInfoEn" rows="3"></textarea></div>
                     <div class="form-group"><label for="itemInfoNe">Description / Info (नेपाली)</label><textarea id="itemInfoNe" rows="3"></textarea></div>
                 </div>
@@ -566,7 +591,7 @@
                     <input type="url" id="itemLinkUrl" placeholder="https://...">
                 </div>
 
-                <div class="form-group">
+                <div class="form-group" id="itemMediaGroup">
                     <label for="itemMedia">Upload Image or Video (Cloudinary, max 100MB)</label>
                     <input type="file" id="itemMedia" accept="image/*,video/*">
                     <div id="currentMediaPreview" class="media-preview" hidden></div>
@@ -598,6 +623,6 @@
     <script>
         window.API_BASE = "https://hemrajtimilsainabackend-1.onrender.com";
     </script>
-    <script src="script.js?v=4"></script>
+    <script src="script.js?v=5"></script>
 </body>
 </html>
