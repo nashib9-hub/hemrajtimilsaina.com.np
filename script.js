@@ -65,7 +65,7 @@ const DEFAULT_I18N = {
         form_title: "Send an Inquiry", f_name_l: "Full Name", f_name_p: "Your full name",
         f_email_l: "Email Address", f_email_p: "you@example.com", f_subj_l: "Topic",
         f_subj_p: "Ab Initio Institute of Law / BA.LL.B. / Inquiry", f_msg_l: "Message", f_msg_p: "Write your message...",
-        f_submit: "Send Message", foot_left: "© 2026 <strong>Hemraj Timilsaina</strong>",
+        f_submit: "Send Message", foot_left: "© 2027 <strong>Hemraj Timilsaina</strong>",
         foot_right: "Pokhara, Kaski (Gandaki) • Panchadewal Binayak-1, Achham",
         copied: "Copied", submitted: (name) => `Thank you, <strong>${escapeHtml(name)}</strong>. Message sent.`
     },
@@ -108,7 +108,7 @@ const DEFAULT_I18N = {
         form_title: "सन्देश पठाउनुहोस्", f_name_l: "पूरा नाम", f_name_p: "आफ्नो पूरा नाम",
         f_email_l: "इमेल", f_email_p: "you@example.com", f_subj_l: "विषय",
         f_subj_p: "Ab Initio Institute of Law / बी.ए.एल.एल.बी. / जिज्ञासा", f_msg_l: "सन्देश", f_msg_p: "सन्देश लेख्नुहोस्...",
-        f_submit: "सन्देश पठाउनुहोस्", foot_left: "© २०२६ <strong>हेमराज तिमिल्सैना</strong>",
+        f_submit: "सन्देश पठाउनुहोस्", foot_left: "© २०२७ <strong>हेमराज तिमिल्सैना</strong>",
         foot_right: "पोखरा, कास्की (गण्डकी) • पञ्चदेवल विनायक-१, अछाम",
         copied: "कपी भयो", submitted: (name) => `धन्यवाद, <strong>${escapeHtml(name)}</strong>। सन्देश पठाइयो।`
     }
